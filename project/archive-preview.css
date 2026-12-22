@@ -1,0 +1,84 @@
+/* The visible right edge of the supplied mark is at x=1173 on a 1240px canvas. */
+.team{overflow:clip}
+.team img{transform:translateX(5.4%)}
+.archive-preview{
+  width:100%;isolation:isolate;position:relative;container-type:inline-size;
+  aspect-ratio:1.39;margin:3.3% 0 3.8%;display:flex;align-items:center;
+}
+.phone{
+  width:32.7%;aspect-ratio:1/2.06;position:relative;flex:none;margin-left:2.6%;
+  border-radius:5.2cqw;isolation:isolate;
+  background:linear-gradient(112deg,#9a9996 0%,#d1cfca 11%,#696969 27%,#c9c7c4 48%,#787977 67%,#d3d1d0 88%,#625e5a);
+  box-shadow:0 0 0 .11cqw #4e4c49,inset 0 0 .4cqw .13cqw #fffe,
+             0 .5cqw .54cqw -.15cqw #21171027,0 1.65cqw 2.8cqw -.9cqw #30282136;
+  transition:transform .55s cubic-bezier(.15,.7,.25,1)
+}
+.phone::before,.phone::after{content:"";position:absolute;pointer-events:none}
+.phone::before{
+  inset:.36cqw;border-radius:4.87cqw;background:#111211;box-shadow:0 0 .06cqw .09cqw #161615
+}
+.phone::after{
+  right:-.31cqw;top:28%;border-radius:0 .2cqw .2cqw 0;background:linear-gradient(100deg,#535352,#c6c4c0);
+  width:.29cqw;height:10%;box-shadow:-33.04cqw -4.8cqw #777774,-33.04cqw 3.1cqw #777774;
+}
+.glass{
+  position:absolute;inset:1.12cqw;border-radius:4.13cqw;background:#f8f7f3;
+  overflow:hidden;pointer-events:none;transform:translateZ(0);
+}
+.glass::before{
+ content:"";position:absolute;top:.73cqw;left:50%;width:7.6cqw;height:1.68cqw;
+ transform:translateX(-50%);background:radial-gradient(circle at 87% 48%,#333d50 .19cqw,#15191d .35cqw,#0d0e0e .43cqw);
+ border-radius:2cqw;z-index:1
+}
+.glass iframe{
+  display:block;position:absolute;top:2.86cqw;left:0;inset-inline-start:0;right:auto;bottom:auto;
+  width:456px;height:930px;background:#f8f7f3;pointer-events:none;transform-origin:top left;
+  border:0;max-width:none;transform:scale(var(--phone-scale,.38))
+}
+.open-board{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.paper-link{position:absolute;inset:0 0 0 36%;outline-offset:-1cqw}
+.unfold,.paper-fallback{display:block;position:absolute;pointer-events:none}
+.unfold{top:0;right:0;width:156.25%;height:100%;
+  filter:drop-shadow(.15cqw .26cqw .25cqw #331a0b1c) drop-shadow(.3cqw .86cqw .93cqw #27150929)}
+.paper-fallback{inset:0}
+.paper-fallback img,.paper-copy{position:absolute;background:#fffdf6;box-shadow:0 .6cqw 2cqw #30271f29}
+.paper-fallback img{width:80%;height:48%;object-position:center 10%;object-fit:cover;left:11%;top:7%;border:.81cqw solid #fff;transform:rotate(-5deg)}
+.paper-copy{width:79%;left:10%;top:54%;padding:3cqw;font-size:2.7cqw;line-height:1.25;transform:rotate(4deg);letter-spacing:-.03em}
+.paper-copy strong{font-size:3.55cqw;display:block;margin-bottom:.75cqw}
+.paper-link.ready .paper-fallback{visibility:hidden}
+#archive .enter{
+  --mb-coral:var(--coral);--mb-ink:var(--ink);
+  border-radius:50px;background:var(--mb-coral);color:var(--mb-ink);min-height:44px;
+  padding:.74em 1.15em .74em 1.35em;gap:.93em;line-height:1.2;
+  font-weight:550;white-space:nowrap;transition:background .28s,transform .28s
+}
+#archive .enter svg{width:1.13em;height:1.13em;stroke-width:1.9}
+#archive .enter:hover,#archive .enter:focus-visible,#archive:has(.archive-preview :is(a:hover,a:focus-visible)) .enter{
+  background:color-mix(in srgb,var(--mb-coral) 74%,var(--bg));
+  color:var(--mb-ink);outline-color:var(--mb-ink)
+}
+#archive .enter:active{transform:scale(.97)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .phone:has(.open-board:hover),.phone:focus-within,#archive:has(.enter:hover) .phone{transform:translateY(-.85cqw) rotate(-1.35deg)}
+}
+@media(max-width:510px){
+ .archive-preview{aspect-ratio:1.25;margin:4% 0 5%}
+ .phone{width:37.5%;margin-left:.7%;border-radius:5.91cqw}
+ .phone::before{border-radius:5.59cqw}
+ .phone::after{box-shadow:-37.83cqw -5.7cqw #777774,-37.83cqw 3.1cqw #777774}
+ .glass{border-radius:4.54cqw;inset:1.32cqw}
+ .glass iframe{top:3.2cqw}
+ .glass::before{top:.81cqw;width:8.6cqw;height:1.87cqw}
+ .paper-link{left:38.5%}
+ .unfold{width:162.602%}
+}
+@media(max-width:450px),(min-width:761px) and (max-width:885px){
+ #archive .section-head{gap:7px}
+ #archive h2{font-size:clamp(1.34rem,6.6vw,1.58rem)}
+ #archive .enter{font-size:.875rem;gap:.62em;padding:.8em 1.05em}
+}
+@media(max-width:348px){
+ #archive h2{font-size:1.24rem}
+ #archive .enter{font-size:.82rem;padding:.68em .88em;gap:.42em}
+}
+
