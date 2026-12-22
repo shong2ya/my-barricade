@@ -1,26 +1,16 @@
 (()=>{
   'use strict';
-  const display=document.querySelector('.glass'), phone=display.querySelector('iframe');
-  function fit(){
-    const width=parseFloat(getComputedStyle(display).width);
-    if(!width)return;
-    const scale=width/parseFloat(getComputedStyle(phone).width);
-    const h=parseFloat(getComputedStyle(display).height)-parseFloat(getComputedStyle(phone).top);
-    phone.style.setProperty('--phone-scale',String(scale));
-    phone.style.height=Math.ceil(h/scale)+'px';
-  }
-  new ResizeObserver(fit).observe(display);
-  fit();
   const link=document.querySelector('.paper-link'),photo=link.querySelector('img'),canvas=link.querySelector('canvas');
   let T;
   const smallDevice=matchMedia("(max-width:760px)");
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let scrolling=false,settle=0;
   let started=false,visible=false,ready=false,focus=false,clock=0,stamp=0,frameId=0;
   let renderer,scene,camera,print,note,hover=0,height=5.76;
   const pieces=[];
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   function play(){
-    if(!ready||!visible||document.hidden||frameId)return;
+    if(!ready||!visible||scrolling||document.hidden||frameId)return;
     stamp=performance.now();
     frameId=requestAnimationFrame(frame);
   }
@@ -37,7 +27,7 @@
   function writeText(stock){
     const ctx=stock.getContext('2d');
     const title=link.querySelector('strong').textContent,body=link.querySelector('p').textContent;
-    ctx.fillStyle='#fffcf2';ctx.fillRect(0,0,stock.width,stock.height);
+    ctx.fillStyle='#fffcf2';ctx.fillRect(0,0,1200,588);
     ctx.fillStyle='#211f20';ctx.textBaseline='top';
     ctx.font='655 83px Inter, sans-serif';
     ctx.fillText(title,85,81);
@@ -81,12 +71,12 @@
   }
   function frame(now){
     frameId=0;
-    if(!visible||document.hidden||!ready)return;
+    if(!visible||scrolling||document.hidden||!ready)return;
     const still=reduce.matches,delta=Math.min(110,now-stamp);
     if(delta<(smallDevice.matches?39:31)&&!still){frameId=requestAnimationFrame(frame);return}
     stamp=now;
     if(!still)clock+=delta;
-    const sec=still?3:clock*.001,t=sec%12;
+    const sec=still?3:clock*.001+2.9,t=sec%12;
     hover=still?0:hover+((focus?1:0)-hover)*(1-Math.exp(-delta*.006));
     const wave=still?0:Math.sin(sec*1.1);
     const opening=at=>still?1:1-(1-smooth(at/1.94)*(1-smooth((at-10.52)/1.48)))*(1-hover);
@@ -117,7 +107,7 @@
     if(r.width<1||r.height<1)return;
     height=8*r.height/r.width;
     camera.top=height/2;camera.bottom=-height/2;camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(2,Math.max(1.15,devicePixelRatio||1),Math.sqrt(1000000/(r.width*r.height))));
+    renderer.setPixelRatio(Math.min(2,Math.max(1,devicePixelRatio||1),Math.sqrt(720000/(r.width*r.height))));
     renderer.setSize(Math.round(r.width),Math.round(r.height),false);play();
   }
   function script(src){
@@ -142,14 +132,16 @@
     started=true;
     try{
       if(location.protocol==="file:")return;
-      const pic=new Image();pic.src=photo.src;
+      const pic=photo;pic.loading="eager";
       await Promise.all([pic.decode(),document.fonts.ready,script("three.min.js"),script("paper-fold.js"),script("scan-mesh.js")]);
       T=window.THREE;
+      while(scrolling)await new Promise(ok=>setTimeout(ok,125));
       const stock=document.createElement('canvas'),ctx=stock.getContext('2d');
-      stock.width=1280;stock.height=842;
+      const scale=smallDevice.matches?.5:.8;
+      stock.width=Math.round(1280*scale);stock.height=Math.round(842*scale);ctx.scale(scale,scale);
       ctx.fillStyle='#fffcf5';ctx.fillRect(0,0,1280,842);
-      ctx.drawImage(pic,0,13*pic.width/1600,pic.width,1036*pic.width/1600,20,20,1240,802);
-      const text=document.createElement('canvas');text.width=1200;text.height=588;
+      ctx.drawImage(pic,0,13*pic.naturalWidth/1600,pic.naturalWidth,1036*pic.naturalWidth/1600,20,20,1240,802);
+      const text=document.createElement('canvas');text.width=Math.round(1200*scale);text.height=Math.round(588*scale);text.getContext("2d").scale(scale,scale);
       writeText(text);
       renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
       renderer.outputColorSpace=T.SRGBColorSpace;
@@ -167,8 +159,15 @@
       addScans().catch(()=>{}); // The paper links work independently of the optional scans.
     }catch{link.classList.remove('ready')}
   }
+  // Keep the poster and phone in their own layers while the browser pans.
+  let nearby=false;
+  addEventListener('scroll',()=>{
+    if(!nearby&&!visible&&!scrolling)return;
+    scrolling=true;clearTimeout(settle);
+    settle=setTimeout(()=>{scrolling=false;play()},110);
+  },{passive:true});
   new ResizeObserver(size).observe(canvas);
-  const prepare=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){prepare.disconnect();if(!started)begin()}},{rootMargin:"460px 0px"});prepare.observe(link);
+  const prepare=new IntersectionObserver(([entry])=>{nearby=entry.isIntersecting;if(nearby&&!started)begin()},{rootMargin:"1050px 0px"});prepare.observe(link);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
     if(!visible){if(frameId)cancelAnimationFrame(frameId);frameId=0;return;}
