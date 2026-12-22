@@ -7,13 +7,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fcfbfa">
   <title>My Barricade · BARIBARI</title>
-  <meta name="description" content="A mixed reality installation for one visitor by Mijeong Jeon. Spend a day as a young gas safety inspector in South Korea.">
+  <meta name="description" content="An interactive XR installation for one visitor by Mijeong Jeon. Spend a day as a young gas safety inspector in South Korea.">
   <link rel="icon" href="mark-lite.webp">
   <link rel="preload" as="font" href="inter-latin.woff2" crossorigin type="font/woff2">
-  <link rel="stylesheet" href="site.css?v=29d">
+  <link rel="stylesheet" href="site.css?v=30">
   <link rel="stylesheet" href="archive-preview.css?v=24g">
   <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" fetchpriority="high">
-  <script defer src="miniature-29.js"></script>
+  <script defer src="miniature-30.js"></script>
   <script src="site.js?v=22c" defer></script>
   <script src="archive-preview.js?v=24g" defer></script>
 </head>
@@ -55,8 +55,9 @@
     </section>
     <div class="intro">
       <div class="identity"><h1 id="name">My Barricade</h1>
-          <p class="facts"><span>A standalone mixed reality experience for one visitor</span><span>Approx. 15 min</span><span>In development</span></p>
-          <p class="facts origin">South Korea · Korean/English</p></div>
+          <p class="format">An interactive XR installation for one visitor</p>
+          <p class="technology"><span>LBE / Meta Quest 3 (standalone)</span> <b>/</b> <span>Real-time compositing</span> <i>/</i> <span>360° documentary footage</span></p>
+          <p class="details"><span>South Korea · Approx. 15 minutes</span> <b>·</b> <span>Korean/English · In development</span></p></div>
       <div class="copy" id="description">
           <p>At home, when someone knocks, you hold your breath. At work, you knock on strangers’ doors for a living.</p>
           <p>In My Barricade, you spend a day as a young gas safety inspector in South Korea.</p>
@@ -225,7 +226,7 @@
       <article><h3>The room next door in 360°</h3><div class="copy">
           <p>For the finished work, we’ll film a young person in their own room in 360° with their consent. This documentary footage will become the room next door. We’ll test how to combine it with live video of the visitor.</p>
         </div></article>
-      <article><h3>Proposed installation</h3><p class="copy">The installation will use a standalone headset in a 4 × 4 m space. Each visit lasts about 15 minutes. You enter alone, open the door to flat 204 and sit on the mattress. We ask for separate permission to save footage from the rear webcam or to film you for publicity.</p></article>
+      <article><h3>Proposed installation</h3><p class="copy">The installation requires a 4 × 4 m space and a Meta Quest 3 running in standalone mode. Each visit lasts about 15 minutes. You enter alone, open the door to flat 204 and sit on the mattress. We ask for separate permission to save footage from the rear webcam or to film you for publicity.</p></article>
     </section>
     <section id="credits" class="chapter" aria-labelledby="credits-title">
       <div class="team">
@@ -233,13 +234,13 @@
         <img decoding="async" src="baribari-lite.webp" width="1240" height="827" alt="Baribari" loading="lazy">
       </div>
       <dl id="names">
-        <div><dt>Direction and Unity development</dt><dd>Mijeong Jeon</dd></div>
-        <div><dt>Production, distribution and web archive</dt><dd>Seyoung Hong</dd></div>
-        <div><dt>XR development and optimisation</dt><dd>Chanyoung Kim</dd></div>
-        <div><dt>Visual design and production</dt><dd>Joobin Park</dd></div>
-        <div><dt>Sound design and composition</dt><dd>Suyeon Cho</dd></div>
-        <div><dt>Spatial audio and Wwise implementation</dt><dd>Shin Seungjae</dd></div>
-        <div><dt>Documentary research, interviews and archiving</dt><dd>Kim Ye in</dd></div>
+        <div><dt>Director &amp; Unity Developer</dt><dd>Mijeong Jeon</dd></div>
+        <div><dt>Producer &amp; Web Artist</dt><dd>Seyoung Hong</dd></div>
+        <div><dt>XR Developer</dt><dd>Chanyoung Kim</dd></div>
+        <div><dt>Visual Designer</dt><dd>Joobin Park</dd></div>
+        <div><dt>Sound Designer &amp; Composer</dt><dd>Suyeon Cho</dd></div>
+        <div><dt>Technical Sound Designer</dt><dd>Shin Seungjae</dd></div>
+        <div><dt>Documentary Researcher &amp; Archivist</dt><dd>Kim Ye in</dd></div>
       </dl>
       <article class="prior" id="previous-work">
         <img decoding="async" src="kimchi-s-witch-lite.webp" width="1191" height="1684" alt="Kimchi S Witch poster" loading="lazy">
@@ -251,7 +252,9 @@
         </div></article>
       <button class="mountain" type="button" aria-label="Watch the barricade fall apart and come back together" data-motion="still" disabled>
         <img loading="lazy" decoding="async" src="ridge-29.webp" width="1536" height="930" alt="My Barricade in coral and pink balloons on a mountain of white objects">
-        <canvas aria-hidden="true" width="1" height="1"></canvas>
+        <span class="spill" aria-hidden="true">
+          <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1"></video>
+        </span>
       </button>
     </section>
     <footer id="end"><span>© BARIBARI</span>
