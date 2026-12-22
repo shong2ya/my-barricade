@@ -27,7 +27,7 @@
   const tabs=frames.map((panel,i)=>{
     const tab=document.createElement("button"),thumb=document.createElement("img");
     tab.type="button";tab.setAttribute("aria-controls",panel.id);
-    thumb.alt="";thumb.loading="lazy";thumb.src=panel.querySelector("img").getAttribute("src");
+    thumb.alt="";thumb.loading="lazy";thumb.decoding="async";thumb.src=panel.querySelector("img").getAttribute("src");
     tab.append(thumb);strip.append(tab);
     tab.addEventListener("click",()=>showFrame(i,true));
     return tab;
@@ -69,12 +69,14 @@
   $(".frame-arrows").hidden=false;
   showFrame(0);
   let active;
-  const links=all("nav a:not([hidden])");
+  let links=all("nav a:not([hidden])");
+  const sections=new Map(links.map(a=>[a,$(a.hash)]));
+  const head=$("header"),dev=$("#development"),end=$("#credits");
   function nav(){
-    const threshold=Math.max($("header").getBoundingClientRect().height+2,Math.min(innerHeight*.30,285));
+    const threshold=Math.max(head.offsetHeight+2,Math.min(innerHeight*.25,210));
     let current=links[0];
-    for(const a of links)if($(a.hash).getBoundingClientRect().top<threshold)current=a;
-    if($("#development").getBoundingClientRect().top<threshold&&$("#credits").getBoundingClientRect().top>=threshold)current=null;
+    for(const a of links)if(sections.get(a).getBoundingClientRect().top<threshold)current=a;
+    if(dev.getBoundingClientRect().top<threshold&&end.getBoundingClientRect().top>=threshold)current=null;
     if(scrollY<12)current=links[0];
     if(Math.round(scrollY+innerHeight)>=document.documentElement.scrollHeight-3)current=links.at(-1);
     if(current===active)return;
@@ -83,7 +85,10 @@
   }
   if(location.hash==="#ending")location.replace("#end");
   nav();
-  addEventListener("scroll",nav,{passive:true});
+  let tick=0;
+  function update(){if(!tick)tick=requestAnimationFrame(()=>{tick=0;nav()})}
+  addEventListener("scroll",update,{passive:true});
+  addEventListener("foliochange",()=>{links=all("nav a");active=undefined;update()});
   addEventListener("resize",nav);
   addEventListener("pageshow",nav);
   document.fonts.ready.then(nav);

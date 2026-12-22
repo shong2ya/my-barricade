@@ -13,6 +13,7 @@
   fit();
   const link=document.querySelector('.paper-link'),photo=link.querySelector('img'),canvas=link.querySelector('canvas');
   let T;
+  const smallDevice=matchMedia("(max-width:760px)");
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let started=false,visible=false,ready=false,focus=false,clock=0,stamp=0,frameId=0;
   let renderer,scene,camera,print,note,hover=0,height=5.76;
@@ -27,7 +28,7 @@
     const map=new T.CanvasTexture(stock);map.colorSpace=T.SRGBColorSpace;
     map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
     const h=w*stock.height/stock.width;
-    const geo=new T.PlaneGeometry(w,h,54,34);
+    const geo=new T.PlaneGeometry(w,h,38,26);
     const mat=new T.MeshStandardMaterial({map,side:T.DoubleSide,roughness:.92,metalness:0});
     const mesh=new T.Mesh(geo,mat);
     mesh.userData={original:geo.attributes.position.array.slice(),w,h,seed,lastFold:-10};
@@ -38,12 +39,12 @@
     const title=link.querySelector('strong').textContent,body=link.querySelector('p').textContent;
     ctx.fillStyle='#fffcf2';ctx.fillRect(0,0,stock.width,stock.height);
     ctx.fillStyle='#211f20';ctx.textBaseline='top';
-    ctx.font='655 83px Pretendard, sans-serif';
+    ctx.font='655 83px Inter, sans-serif';
     ctx.fillText(title,85,81);
     ctx.fillStyle='#353232';
     let size=65,lines;
     do{
-      lines=[];ctx.font='440 '+size+'px Pretendard, sans-serif';
+      lines=[];ctx.font='440 '+size+'px Inter, sans-serif';
       const words=body.split(/\s+/);
       const width=line=>ctx.measureText(line).width;
       const limit=4;
@@ -82,7 +83,7 @@
     frameId=0;
     if(!visible||document.hidden||!ready)return;
     const still=reduce.matches,delta=Math.min(110,now-stamp);
-    if(delta<30&&!still){frameId=requestAnimationFrame(frame);return}
+    if(delta<(smallDevice.matches?39:31)&&!still){frameId=requestAnimationFrame(frame);return}
     stamp=now;
     if(!still)clock+=delta;
     const sec=still?3:clock*.001,t=sec%12;
@@ -116,8 +117,8 @@
     if(r.width<1||r.height<1)return;
     height=8*r.height/r.width;
     camera.top=height/2;camera.bottom=-height/2;camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(2.5,Math.max(1.65,devicePixelRatio||1)));
-    renderer.setSize(r.width,r.height,false);play();
+    renderer.setPixelRatio(Math.min(2,Math.max(1.15,devicePixelRatio||1),Math.sqrt(1000000/(r.width*r.height))));
+    renderer.setSize(Math.round(r.width),Math.round(r.height),false);play();
   }
   function script(src){
     return new Promise((ok,no)=>{
@@ -126,7 +127,7 @@
     });
   }
   async function addScans(){
-    if(!window.MRPreviewScans)await script('preview-scans.js');
+    if(!window.MRPreviewScans)await script('small-scans.js');
     const loader=new T.TextureLoader();
     for(const [id,delay,duration,x,size,tilt,side] of [
       [20,.31,9.3,-.89,.94,2.77,-1],[13,.83,9.3,-.86,.80,-.69,-1],[17,.56,10.6,3.61,.78,-.72,1]
@@ -147,7 +148,7 @@
       const stock=document.createElement('canvas'),ctx=stock.getContext('2d');
       stock.width=1280;stock.height=842;
       ctx.fillStyle='#fffcf5';ctx.fillRect(0,0,1280,842);
-      ctx.drawImage(pic,0,13,1600,1036,20,20,1240,802);
+      ctx.drawImage(pic,0,13*pic.width/1600,pic.width,1036*pic.width/1600,20,20,1240,802);
       const text=document.createElement('canvas');text.width=1200;text.height=588;
       writeText(text);
       renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
@@ -167,9 +168,10 @@
     }catch{link.classList.remove('ready')}
   }
   new ResizeObserver(size).observe(canvas);
+  const prepare=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){prepare.disconnect();if(!started)begin()}},{rootMargin:"460px 0px"});prepare.observe(link);
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
-    if(!visible)return;
+    if(!visible){if(frameId)cancelAnimationFrame(frameId);frameId=0;return;}
     if(!started)begin();else play();
   },{threshold:0}).observe(link);
   document.addEventListener('visibilitychange',play);

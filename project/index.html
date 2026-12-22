@@ -8,14 +8,15 @@
   <meta name="theme-color" content="#fcfbfa">
   <title>My Barricade · BARIBARI</title>
   <meta name="description" content="A mixed reality installation for one visitor by Mijeong Jeon. Spend a day as a young gas safety inspector in South Korea.">
-  <link rel="icon" href="mark.webp">
-  <link rel="preload" as="font" href="PretendardVariable.woff2" crossorigin type="font/woff2">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="archive-preview.css">
-  <link rel="preload" as="image" href="poster.webp">
-  <link rel="preload" as="image" href="room-light.webp" fetchpriority="high">
-  <script src="site.js" defer></script>
-  <script src="archive-preview.js" defer></script>
+  <link rel="icon" href="mark-lite.webp">
+  <link rel="preload" as="font" href="inter-latin.woff2" crossorigin type="font/woff2">
+  <link rel="stylesheet" href="site.css?v=22c">
+  <link rel="stylesheet" href="archive-preview.css?v=22c">
+  <link rel="preload" as="image" href="poster-lite.webp" media="(max-width:760px)">
+  <link rel="preload" as="image" href="poster.webp" media="(min-width:761px)">
+  <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, min(51vw,770px)" fetchpriority="high">
+  <script src="site.js?v=22c" defer></script>
+  <script src="archive-preview.js?v=22c" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#project">Skip to project</a>
@@ -32,7 +33,7 @@
   <main>
     <section id="trailer" class="chapter" aria-labelledby="nav-trailer">
       <div class="movie">
-        <img class="trailer-still" fetchpriority="high" src="room-light.webp" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
+        <img class="trailer-still" fetchpriority="high" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, min(51vw,770px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
         <a class="cover" id="play" aria-label="Watch trailer" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span></a>
         <div id="player" hidden></div>
       </div>
@@ -45,26 +46,41 @@
       <div class="visual" aria-hidden="true"><div class="poster"></div></div>
       <div class="opening">
         <figure class="voice">
-          <blockquote id="question">At work and with friends, I seem fine. At home, I can barely see the floor.</blockquote>
+          <blockquote id="question"><span>At work and with friends, I seem fine.</span> <span>At home, I can barely see the floor.</span></blockquote>
           <figcaption id="author">Mijeong Jeon, Director</figcaption>
         </figure>
 
-        <figure id="intercom" class="scene">
-          <img src="intercom.jpg" width="1920" height="1080" alt="The silhouette of a visitor fills the intercom screen in flat 204.">
+      </div>
+    </section>
+    <div class="intro">
+      <figure id="intercom" class="scene">
+          <img decoding="async" loading="lazy" src="intercom.jpg" srcset="intercom-lite.webp 960w, intercom.jpg 1920w" sizes="auto, 88vw" width="1920" height="1080" alt="The silhouette of a visitor fills the intercom screen in flat 204.">
         </figure>
-
-        <div class="intro">
-          <h1 id="name">My Barricade</h1>
+      <div class="identity"><h1 id="name">My Barricade</h1>
           <p class="facts"><span>A mixed reality installation for one visitor</span><span>Approx. 15 min</span><span>In development</span></p>
-          <p class="facts origin">South Korea · Korean or English</p>
-          <div class="copy" id="description">
+          <p class="facts origin">South Korea · Korean or English</p></div>
+      <div class="copy" id="description">
           <p>At home, when someone knocks, you hold your breath. At work, you knock on strangers’ doors for a living.</p>
           <p>In My Barricade, you spend a day as a young gas safety inspector in South Korea.</p>
         </div>
-        </div>
-      </div>
-    </section>
+    </div>
+    <script>
+(()=>{
+ const mobile=matchMedia('(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px)');
+ const q=s=>document.querySelector(s),opening=q('#project'),trailer=q('#trailer'),meta=q('.identity'),intercom=q('#intercom'),nav=q('nav'),intro=q('.intro');
+ const setOrder=()=>{
+   if(mobile.matches){
+     trailer.before(opening);q('.opening').append(meta);intro.append(intercom);nav.prepend(q('nav [href="#project"]'));
+   }else{
+     trailer.after(opening);intro.prepend(meta);intro.prepend(intercom);nav.prepend(q('#nav-trailer'));
+   }
+   window.dispatchEvent(new Event('foliochange'));
+ };
+ if(mobile.matches)setOrder();
+ mobile.addEventListener('change',setOrder);
+})();
 
+    </script>
     <section id="director" class="chapter" aria-labelledby="statement-title">
       <p class="byline">Director’s statement   /   Mijeong Jeon</p>
       <h2 id="statement-title">Showing someone my room</h2>
@@ -72,7 +88,7 @@
           <p>My Barricade began in my own room. Sometimes just getting through the day leaves me with no energy to look after myself.</p>
           <p>In South Korea, many people in their twenties and thirties who live alone struggle as rubbish piles up at home. It’s a widespread problem that often goes unseen. This isn’t unique to South Korea. Many people my age in other countries face the same problem.</p>
           <p>There’s a kind of listlessness we share as a generation. For some of us, past trauma adds to that feeling, to varying degrees.</p>
-          <img class="room-post" src="room-post.jpg" width="1920" height="1080" alt="A view of the room from the mattress." loading="lazy">
+          <img decoding="async" class="room-post" src="room-post-lite.webp" width="1920" height="1080" alt="A view of the room from the mattress." loading="lazy">
           <p>To me, the rubbish piled up in my room is a barricade, both an obstacle and a shield.</p>
           <p>On an online forum, I saw a photo of a room full of rubbish. Someone had commented that their room looked just like it.</p>
         </div>
@@ -87,13 +103,13 @@
       <figure class="aside-voice">
         <div><blockquote>This young person struggles to clear away the rubbish that’s piled up in their room. I wanted their story to begin with them picking it up, one piece at a time.</blockquote>
         <figcaption>Mijeong Jeon, director’s note</figcaption></div>
-        <img src="letter.webp" width="1920" height="1080" alt="A hand picks a glowing letter out of the rubbish." loading="lazy">
+        <img decoding="async" src="letter-lite.webp" width="1920" height="1080" alt="A hand picks a glowing letter out of the rubbish." loading="lazy">
       </figure>
       <div class="scene-book">
         <div class="still-strip" role="group" aria-labelledby="exp-title"></div>
         <div class="scene-viewer">
           <article id="scene-204">
-            <img class="frame" src="corridor.webp" alt="A security camera looks down on the doors along the corridor." width="1920" height="1080" loading="lazy">
+            <img decoding="async" class="frame" src="corridor.webp" alt="A security camera looks down on the doors along the corridor." width="1920" height="1080" loading="lazy">
             <h3>Outside flat 204</h3>
             <div class="copy" id="experienceText">
           <p>You pick glowing letters out of the rubbish and drop them into a bag. They rise out of the bag to spell My Barricade.</p>
@@ -125,7 +141,7 @@
         </div>
           </article>
           <article hidden id="scene-reply" class="answer">
-            <img class="frame" src="room-reply.jpg" width="1920" height="1080" alt="The blue-lit room in the reply." loading="lazy">
+            <img decoding="async" class="frame" src="room-reply-lite.webp" width="1920" height="1080" alt="The blue-lit room in the reply." loading="lazy">
             <h3>“yeah. this is mine”</h3>
             <div class="copy">
           <p>You post a photo of your room on My Barricade, an anonymous forum. Someone replies with a photo of their own room. They write that they pretended to be out when the gas inspector rang their doorbell.</p>
@@ -133,7 +149,7 @@
         </div>
           </article>
           <article hidden id="scene-beside">
-            <img class="frame" loading="lazy" decoding="async" src="room-light.webp" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
+            <img class="frame" loading="lazy" decoding="async" src="room-light-lite.webp" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
             <h3>Our barricade</h3>
             <div class="copy">
           <p>You tap the photo in the reply. One wall of your room opens. You turn and see the room in the photo beside yours. The person who sent it is sitting in one corner.</p>
@@ -151,7 +167,7 @@
       <figure class="aside-voice closing">
         <div><blockquote>I sit beside someone who knows what it’s like to live this way. Behind the barricade we’ve built together, I feel a little safer. I breathe a little easier.</blockquote>
         <figcaption>Mijeong Jeon, director’s note</figcaption></div>
-        <img src="two-seated.png" alt="" width="1536" height="1024" loading="lazy">
+        <img decoding="async" src="two-seated-lite.webp" alt="" width="1536" height="1024" loading="lazy">
       </figure>
     </section>
     <section id="archive" class="chapter" aria-labelledby="archive-title">
@@ -162,13 +178,13 @@
       <div class="archive-preview">
         <div class="phone">
           <div class="glass" aria-hidden="true" inert>
-            <iframe src="https://shong2ya.github.io/my-barricade/#entry/room" title="My Barricade · Community" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+            <iframe src="room-card.html" title="My Barricade · Community" loading="lazy" tabindex="-1" scrolling="no"></iframe>
           </div>
           <a data-archive="entry/room" class="open-board" href="https://shong2ya.github.io/my-barricade/#entry/room" target="_blank" rel="noopener" aria-label="Open the room post and reply in a new tab"></a>
         </div>
         <a class="paper-link" data-archive="bear" href="https://shong2ya.github.io/my-barricade/#bear" target="_blank" rel="noopener" aria-label="Open poor little bear in the archive (new tab)">
           <div class="paper-fallback" aria-hidden="true">
-            <img src="bear.jpg" width="1600" height="1200" alt="" loading="lazy">
+            <img decoding="async" src="bear-lite.webp" width="1600" height="1200" alt="" loading="lazy">
             <div class="paper-copy"><strong>poor little bear</strong><p>i took the laundry out of my suitcase and piled it up like that. still haven’t finished unpacking</p></div>
           </div>
           <canvas class="unfold" aria-hidden="true"></canvas>
@@ -182,21 +198,15 @@
     <section id="development" class="chapter" aria-labelledby="process-title">
       <h2 id="process-title">Development</h2>
       <figure class="stills playthrough">
-        <img class="wide" loading="lazy" decoding="async" src="play-gesture.webp"
-          srcset="play-gesture-432.webp 432w, play-gesture-640.webp 640w, play-gesture-848.webp 848w, play-gesture-1248.webp 1248w, play-gesture.webp 1920w"
-          sizes="auto, (max-width:760px) 87.2vw, (max-width:1020px) 54vw, min(48vw, 770px)" width="1920" height="1080" alt="A participant wearing a headset reaches for a glowing letter.">
+        <img class="wide" loading="lazy" decoding="async" src="play-gesture-lite.webp" srcset="play-gesture-lite.webp 880w, play-gesture-1248.webp 1248w, play-gesture.webp 1920w" sizes="auto, 87vw" width="1920" height="1080" alt="A participant wearing a headset reaches for a glowing letter.">
       </figure>
       <article><h3>Prototype playtest</h3><div class="copy">
           <p>We built your room from a 3D scan of a studio flat. In the prototype, MR passthrough turns the exhibition space into the room next door, where a live performer sits among piles of virtual rubbish.</p>
           <p>We tested the visitor’s route, hand tracking and spatial audio in Wwise. The closer you move to an object, the louder its sound becomes. We also built and tested a system that composites a rear webcam view of the visitor and performer into the virtual room in real time.</p>
         </div>
         <figure class="stills process-pair">
-        <img loading="lazy" decoding="async" src="test-monitor.webp"
-          srcset="test-monitor-320.webp 320w, test-monitor-416.webp 416w, test-monitor-640.webp 640w, test-monitor-848.webp 848w, test-monitor.webp 1520w"
-          sizes="auto, (max-width:500px) 87.2vw, (max-width:760px) 43.6vw, (max-width:1020px) 27vw, min(24vw, 380px)" width="1520" height="855" alt="A team member sits between a monitor and the projection during a test.">
-        <img loading="lazy" decoding="async" src="play-room.webp"
-          srcset="play-room-320.webp 320w, play-room-416.webp 416w, play-room-640.webp 640w, play-room-848.webp 848w, play-room.webp 1920w"
-          sizes="auto, (max-width:500px) 87.2vw, (max-width:760px) 43.6vw, (max-width:1020px) 27vw, min(24vw, 380px)" width="1920" height="1080" alt="A participant looks down as bags and cartons fill the projection behind them.">
+        <img loading="lazy" decoding="async" src="test-monitor-lite.webp" srcset="test-monitor-lite.webp 640w, test-monitor.webp 1520w" sizes="auto, 44vw" width="1520" height="855" alt="A team member sits between a monitor and the projection during a test.">
+        <img loading="lazy" decoding="async" src="play-room-lite.webp" srcset="play-room-lite.webp 640w, play-room.webp 1920w" sizes="auto, 44vw" width="1920" height="1080" alt="A participant looks down as bags and cartons fill the projection behind them.">
         </figure>
       </article>
       <article><h3>The room next door in 360°</h3><div class="copy">
@@ -207,7 +217,7 @@
     <section id="credits" class="chapter" aria-labelledby="credits-title">
       <div class="team">
         <h2 id="credits-title">Creative team</h2>
-        <img src="baribari.png" width="1240" height="827" alt="Baribari" loading="lazy">
+        <img decoding="async" src="baribari-lite.webp" width="1240" height="827" alt="Baribari" loading="lazy">
       </div>
       <dl id="names">
         <div><dt>Direction and Unity development</dt><dd>Mijeong Jeon</dd></div>
@@ -219,7 +229,7 @@
         <div><dt>Documentary research, interviews and archiving</dt><dd>Kim Ye in</dd></div>
       </dl>
       <article class="prior" id="previous-work">
-        <img src="kimchi-s-witch.jpg" width="1191" height="1684" alt="Kimchi S Witch poster" loading="lazy">
+        <img decoding="async" src="kimchi-s-witch-lite.webp" width="1191" height="1684" alt="Kimchi S Witch poster" loading="lazy">
         <div><h3>Mijeong Jeon’s previous work</h3><p class="copy">Mijeong Jeon co-wrote the location-based VR performance Kimchi S Witch and created its 3D graphics and animation. The work was invited to Ars Electronica 2026 in Linz and SIGGRAPH Asia 2026. Jeon served as on-site technical director in Linz and on-site director at SIGGRAPH Asia.</p></div>
       </article>
       <article class="invitation"><h3>Who we’d like to meet</h3><div class="copy">
