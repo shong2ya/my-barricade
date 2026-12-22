@@ -291,7 +291,7 @@ nav a[aria-current]::after{background:var(--color);height:2px}
 #experience .aside-voice figcaption{font-size:clamp(.86rem,1vw,.98rem);margin-top:11px;color:var(--sub);line-height:1.4}
 #experience .aside-voice figcaption::before{background:var(--coral);height:2px;flex-shrink:0}
 #experience .closing{margin-top:clamp(30px,3.8vw,52px);padding-top:clamp(24px,2.4vw,36px);border-top:1px solid var(--line);align-items:end}
-#experience .closing img{width:109%;margin-left:-5%;max-width:none}
+#experience .closing img{max-width:none}
 .scene-book{margin-top:clamp(25px,3vw,40px)}
 .still-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.5vw,9px);margin-bottom:12px}
 .still-strip button{display:block;position:relative;min-width:0;min-height:40px;padding-bottom:5px}
@@ -354,8 +354,6 @@ nav a[aria-current]::after{background:var(--color);height:2px}
 footer{padding:21px 0 max(30px,env(safe-area-inset-bottom));font-size:clamp(.85rem,1.1vw,1rem);color:var(--sub)}
 footer a{color:var(--ink)}
 @media(max-width:540px),(min-width:761px) and (max-width:1000px) and (min-aspect-ratio:27/25){
- #credits .prior{display:flow-root}
- #credits .prior img{float:left;width:24%;margin:1px 5% .6em 0}
  .signoff{width:75px;margin-block:23px 15px}
  footer{padding-top:17px}
 }
@@ -376,7 +374,7 @@ nav a::after{bottom:7px}
 #archive .section-head h2{margin:0}
 #archive .section-head{align-items:center}
 #archive .open-board:focus-visible{outline-offset:3px}
-#experience .closing img{width:100%;margin-left:0;transform:translateY(5%)}
+
 #experience .aside-voice img{object-fit:contain}
 #experience .still-strip{scroll-margin-block-start:10px}
 #experience .still-strip button{min-height:44px}
@@ -657,4 +655,37 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
 @media(max-width:340px){
  #names>div{display:block;padding-block:10px}
  #names dd{text-align:left;margin-top:3px}
+}
+
+/* Consistent insets between the rules, including the transparent top of the cutout. */
+@media screen{
+ :root{--feature-inset:clamp(28px,3.2vw,48px)}
+ #experience{padding-bottom:0}
+ #experience .closing,#credits .prior{padding-block:var(--feature-inset);align-items:center}
+ #experience .closing img{width:86%;margin:-.86% 0 0;justify-self:end}
+ #credits .prior h3{text-wrap:balance}
+ .mountain video{
+  position:absolute;display:block;left:50%;top:50%;transform:translate(-50%,-50%);
+  height:100%;object-fit:cover;pointer-events:none;
+ }
+}
+@media screen and (max-width:640px){
+ :root{--feature-inset:clamp(24px,6.6vw,32px);--feature-gap:clamp(14px,4vw,20px)}
+ #experience .closing>div,#credits .prior>div{display:contents}
+ #experience .closing{
+  grid-template-columns:minmax(0,1fr) clamp(92px,29vw,146px);
+  gap:var(--feature-gap);
+ }
+ #experience .closing blockquote{grid-column:1/-1;text-wrap:pretty}
+ #experience .closing figcaption{margin:0;text-wrap:balance}
+ #experience .closing figcaption::before{display:none}
+ #experience .closing img{width:100%;margin:0}
+ #credits .prior{
+  grid-template-columns:clamp(64px,19vw,90px) minmax(0,1fr);
+  gap:var(--feature-gap) clamp(16px,5vw,24px);
+ }
+ #credits .prior h3{margin:0;font-size:clamp(1.22rem,5.55vw,1.48rem)}
+ #credits .prior h3 span{display:block}
+ #credits .prior .copy{grid-column:1/-1;text-wrap:balance}
+ #credits .prior .copy span{display:inline-block;max-width:100%}
 }
