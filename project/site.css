@@ -650,7 +650,7 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
  .identity .details span{display:block}
  .identity .details{margin-top:.55em}
 }
-@media(max-width:388px){
+@media(max-width:490px){
  .identity .technology i{display:none}
  .identity .technology span{display:block}
 }
