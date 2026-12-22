@@ -339,7 +339,7 @@ nav a[aria-current]::after{background:var(--color);height:2px}
 
 /* Closing credit and the original archive stamp */
 #credits{padding-bottom:0}
-#credits .prior{display:grid;grid-template-columns:20% minmax(0,1fr);align-items:start;gap:5%;padding-block:clamp(24px,3vw,42px);margin-top:0;border-top:1px solid var(--line)}
+#credits .prior{display:grid;grid-template-columns:20% minmax(0,1fr);align-items:center;gap:5%;padding-block:clamp(24px,3vw,42px);margin-top:0;border-top:1px solid var(--line)}
 #credits .prior img{width:100%;height:auto;float:none;margin:0}
 #credits .prior h3{margin:0 0 .58em;font-size:clamp(1.13rem,1.52vw,1.46rem);line-height:1.26;letter-spacing:-.034em}
 #credits .prior .copy{font-size:clamp(1rem,1.2vw,1.105rem);line-height:1.56;color:var(--sub)}
@@ -376,7 +376,7 @@ nav a::after{bottom:7px}
 #archive .section-head h2{margin:0}
 #archive .section-head{align-items:center}
 #archive .open-board:focus-visible{outline-offset:3px}
-#experience .closing img{width:100%;margin-left:0}
+#experience .closing img{width:100%;margin-left:0;transform:translateY(5%)}
 #experience .aside-voice img{object-fit:contain}
 #experience .still-strip{scroll-margin-block-start:10px}
 #experience .still-strip button{min-height:44px}
