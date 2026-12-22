@@ -784,7 +784,7 @@ bin.rotation.x=.28;bin.position.y=-12;
  if(!go&&detail!==null){detail=null;renderFeed();feed.scrollTop=savedScroll;return}
  if(['thread','reply','rooms','next-door','clips','tips','doorway','later','coffee','kitty','bottles'].includes(go))requestAnimationFrame(()=>{
     const dest=posts.findIndex(p=>p.id===(go==='tips'?'tabs':go==='bottles'?'laundry':go)),post=dest<0?roomIndex:dest;
-    const r=go==='reply'||go==='next-door'?neighbor:go==='clips'?roomPost.replies.find(r=>r.media?.length&&r.body==='found one with the lights on too'):go==='bottles'?posts[post].replies.find(r=>r.media?.length):null;
+    const r=['reply','next-door','clips'].includes(go)?neighbor:go==='bottles'?posts[post].replies.find(r=>r.media?.length):null;
     openPost(post,false,!r&&go!=='kitty',r?posts[post].replies.indexOf(r):-1);
     if(r)focusRecord(r.start);
     else if(go==='kitty')focusRecord(posts[post].start);
