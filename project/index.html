@@ -10,11 +10,9 @@
   <meta name="description" content="A mixed reality installation for one visitor by Mijeong Jeon. Spend a day as a young gas safety inspector in South Korea.">
   <link rel="icon" href="mark-lite.webp">
   <link rel="preload" as="font" href="inter-latin.woff2" crossorigin type="font/woff2">
-  <link rel="stylesheet" href="site.css?v=23f">
+  <link rel="stylesheet" href="site.css?v=25k">
   <link rel="stylesheet" href="archive-preview.css?v=24g">
-  <link rel="preload" as="image" href="poster-lite.webp" media="(max-width:760px)">
-  <link rel="preload" as="image" href="poster.webp" media="(min-width:761px)">
-  <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, min(51vw,770px)" fetchpriority="high">
+  <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(51vw,770px)" fetchpriority="high">
   <script src="site.js?v=22c" defer></script>
   <script src="archive-preview.js?v=24g" defer></script>
 </head>
@@ -33,7 +31,7 @@
   <main>
     <section id="trailer" class="chapter" aria-labelledby="nav-trailer">
       <div class="movie">
-        <img class="trailer-still" fetchpriority="high" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, min(51vw,770px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
+        <img class="trailer-still" fetchpriority="high" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(51vw,770px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
         <a class="cover" id="play" aria-label="Watch trailer" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span></a>
         <div id="player" hidden></div>
       </div>
@@ -43,7 +41,12 @@
     </section>
 
     <section id="project" aria-labelledby="name">
-      <div class="visual" aria-hidden="true"><div class="poster"></div></div>
+      <picture class="key-art">
+        <source media="(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px), (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse)" type="image/avif" srcset="wide-768.avif 768w, wide-1024.avif 1024w, wide-1344.avif 1344w, wide-1664.avif 1664w, wide-2304.avif 2304w" sizes="(max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) min(100vw, calc((100vh - 49px) * 1.652)), 100vw" width="4096" height="2480">
+        <source media="(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px), (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse)" srcset="wide-1344.webp" width="4096" height="2480">
+        <source type="image/avif" srcset="vertical-896.avif 896w, vertical-1280.avif 1280w, vertical-1664.avif 1664w, vertical-2176.avif 2176w, vertical-2816.avif 2816w" sizes="min(71vh, 53.5vw)" width="4096" height="5792">
+        <img src="vertical-1664.webp" fetchpriority="high" width="4096" height="5792" alt="My Barricade, spelled out in red and pink bags among a pile of white objects.">
+      </picture>
       <div class="opening">
         <figure class="voice">
           <blockquote id="question"><span>At work and with friends, I seem fine.</span> <span>At home, I can barely see the floor.</span></blockquote>
@@ -66,7 +69,7 @@
     </div>
     <script>
 (()=>{
- const mobile=matchMedia('(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px)');
+ const mobile=matchMedia('(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px), (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse)');
  const q=s=>document.querySelector(s),opening=q('#project'),trailer=q('#trailer'),meta=q('.identity'),intercom=q('#intercom'),nav=q('nav'),intro=q('.intro');
  const setOrder=()=>{
    if(mobile.matches){
@@ -78,6 +81,13 @@
  };
  if(mobile.matches)setOrder();
  mobile.addEventListener('change',setOrder);
+ // Switch the navigation back to paper once the landscape leaves the viewport.
+ if('IntersectionObserver' in window){
+   const art=q('.key-art');
+   new IntersectionObserver(([entry])=>{
+     document.documentElement.classList.toggle('past-art',!entry.isIntersecting);
+   }).observe(art);
+ }
 })();
 
     </script>
