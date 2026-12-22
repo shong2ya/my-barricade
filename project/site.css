@@ -586,26 +586,14 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
  .intro #description{margin-top:clamp(26px,2.1vw,36px)}
  #intercom{margin:clamp(32px,3vw,52px) 0 0}
  .mountain{
-  position:relative;display:block;width:min(78%,618px);aspect-ratio:256/155;
-  margin:clamp(32px,4vw,62px) auto clamp(28px,3vw,44px);
-  background:none;border:0;padding:0;color:inherit;opacity:1;cursor:pointer;line-height:0;
-  touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;
+  width:100%;height:min(48vw,398px);position:relative;
+  margin:clamp(0px,1vw,12px) auto clamp(12px,1.3vw,20px);
+  pointer-events:none;user-select:none;
  }
- .mountain:disabled{opacity:1;cursor:default}
- body{background-color:var(--bg)}
- .mountain img{width:100%;height:auto;display:block;pointer-events:none}
- .mountain{overflow:visible}
- .mountain .spill{
-  position:absolute;display:block;top:50%;left:50%;transform:translate(-50%,-50%);
-  overflow:hidden;height:165%;width:100%;pointer-events:none;mix-blend-mode:multiply;
+ .mountain canvas{
+   display:block;position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+   height:100%;width:100%;pointer-events:none;
  }
- .mountain[data-motion="still"] .spill{width:100%!important;height:100%}
- .mountain video{
-  display:block;position:absolute;left:50%;top:50%;width:100%;max-width:none;height:auto;
-  transform:translate(-50%,-50%);opacity:0;pointer-events:none;
- }
- .mountain video::-webkit-media-controls{display:none!important}
- .mountain:focus-visible{outline:2px solid var(--color);outline-offset:6px}
  footer .signoff{position:absolute;left:50%;transform:translateX(-50%);margin:0;width:59px}
  footer{position:relative;min-height:112px}
 }
@@ -623,7 +611,7 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
  .intro .facts span:first-child{font-size:1.12em;margin-bottom:7px}
  .intro #description{margin-top:clamp(24px,6.65vw,34px)}
  #intercom{margin:clamp(28px,7vw,40px) 0 0}
- .mountain{width:min(100%,560px);margin:clamp(28px,7vw,42px) auto clamp(26px,6vw,39px)}
+ .mountain{margin:12px auto 10px}
  footer{min-height:98px}
  footer .signoff{width:48px}
 }
@@ -638,7 +626,7 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
  .key-art{padding-top:4svh;max-width:149svh}
  #project .voice blockquote{font-size:clamp(21px,3.7vw,34px)}
  .film .opening{padding-block:26px 32px}
- .mountain{width:min(78%,112svh)}
+ .mountain{height:min(48vw,70svh)}
 }
 @media print{.key-art,.mountain{display:none}}
 
@@ -651,9 +639,7 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
 .identity :is(b,i){font-style:normal;font-weight:400;padding-inline:.18em}
 #names dt{color:var(--ink);font-weight:500;text-wrap:balance}
 #names dd{color:var(--sub);font-weight:460}
-@media(min-width:1050px){
- .mountain{margin-block:clamp(54px,calc(16vw - 160px),105px)}
-}
+
 @media(max-width:835px){
  .identity .technology span:first-child{display:block}
  .identity .technology b{display:none}
