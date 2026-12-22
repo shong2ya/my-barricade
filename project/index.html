@@ -10,9 +10,10 @@
   <meta name="description" content="A mixed reality installation for one visitor by Mijeong Jeon. Spend a day as a young gas safety inspector in South Korea.">
   <link rel="icon" href="mark-lite.webp">
   <link rel="preload" as="font" href="inter-latin.woff2" crossorigin type="font/woff2">
-  <link rel="stylesheet" href="site.css?v=25k">
+  <link rel="stylesheet" href="site.css?v=28b">
   <link rel="stylesheet" href="archive-preview.css?v=24g">
-  <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(51vw,770px)" fetchpriority="high">
+  <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" fetchpriority="high">
+  <script defer src="cascade-28.js"></script>
   <script src="site.js?v=22c" defer></script>
   <script src="archive-preview.js?v=24g" defer></script>
 </head>
@@ -20,8 +21,8 @@
   <a class="skip" href="#project">Skip to project</a>
   <header>
     <nav aria-label="Project navigation">
-      <a href="#trailer" id="nav-trailer" aria-current="location">Trailer</a>
-      <a href="#project">Project</a>
+      <a href="#project" aria-current="location">Project</a>
+      <a href="#trailer" id="nav-trailer">Trailer</a>
       <a href="#director">Director</a>
       <a href="#experience">Experience</a>
       <a href="#archive">Archive</a>
@@ -29,23 +30,9 @@
     </nav>
   </header>
   <main>
-    <section id="trailer" class="chapter" aria-labelledby="nav-trailer">
-      <div class="movie">
-        <img class="trailer-still" fetchpriority="high" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(51vw,770px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
-        <a class="cover" id="play" aria-label="Watch trailer" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span></a>
-        <div id="player" hidden></div>
-      </div>
-      <div class="video-tools">
-        <div class="below" hidden><a id="direct" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" class="line" target="_blank" rel="noopener noreferrer">Watch on YouTube</a><button type="button" class="line" id="stop" hidden>Close video</button></div>
-      </div>
-    </section>
-
     <section id="project" aria-labelledby="name">
       <picture class="key-art">
-        <source media="(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px), (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse)" type="image/avif" srcset="wide-768.avif 768w, wide-1024.avif 1024w, wide-1344.avif 1344w, wide-1664.avif 1664w, wide-2304.avif 2304w" sizes="(max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) min(100vw, calc((100vh - 49px) * 1.652)), 100vw" width="4096" height="2480">
-        <source media="(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px), (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse)" srcset="wide-1344.webp" width="4096" height="2480">
-        <source type="image/avif" srcset="vertical-896.avif 896w, vertical-1280.avif 1280w, vertical-1664.avif 1664w, vertical-2176.avif 2176w, vertical-2816.avif 2816w" sizes="min(71vh, 53.5vw)" width="4096" height="5792">
-        <img src="vertical-1664.webp" fetchpriority="high" width="4096" height="5792" alt="My Barricade, spelled out in red and pink bags among a pile of white objects.">
+        <img src="pitch-1160.webp" srcset="pitch-768.webp 768w, pitch-1160.webp 1160w, pitch-1740.webp 1740w, pitch-2420.webp 2420w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="3555" height="371" fetchpriority="high" alt="My Barricade">
       </picture>
       <div class="opening">
         <figure class="voice">
@@ -55,39 +42,54 @@
 
       </div>
     </section>
+
+    <section id="trailer" class="chapter" aria-labelledby="nav-trailer">
+      <div class="movie">
+        <img class="trailer-still" fetchpriority="high" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
+        <a class="cover" id="play" aria-label="Watch trailer" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span></a>
+        <div id="player" hidden></div>
+      </div>
+      <div class="video-tools">
+        <div class="below" hidden><a id="direct" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" class="line" target="_blank" rel="noopener noreferrer">Watch on YouTube</a><button type="button" class="line" id="stop" hidden>Close video</button></div>
+      </div>
+    </section>
     <div class="intro">
-      <figure id="intercom" class="scene">
-          <img decoding="async" loading="lazy" src="intercom.jpg" srcset="intercom-lite.webp 960w, intercom.jpg 1920w" sizes="auto, 88vw" width="1920" height="1080" alt="The silhouette of a visitor fills the intercom screen in flat 204.">
-        </figure>
       <div class="identity"><h1 id="name">My Barricade</h1>
-          <p class="facts"><span>A mixed reality installation for one visitor</span><span>Approx. 15 min</span><span>In development</span></p>
-          <p class="facts origin">South Korea · Korean or English</p></div>
+          <p class="facts"><span>A standalone mixed reality experience for one visitor</span><span>Approx. 15 min</span><span>In development</span></p>
+          <p class="facts origin">South Korea · Korean/English</p></div>
       <div class="copy" id="description">
           <p>At home, when someone knocks, you hold your breath. At work, you knock on strangers’ doors for a living.</p>
           <p>In My Barricade, you spend a day as a young gas safety inspector in South Korea.</p>
         </div>
+      <figure id="intercom" class="scene">
+          <img decoding="async" loading="lazy" src="intercom.jpg" srcset="intercom-lite.webp 960w, intercom.jpg 1920w" sizes="auto, 88vw" width="1920" height="1080" alt="The silhouette of a visitor fills the intercom screen in flat 204.">
+        </figure>
     </div>
     <script>
 (()=>{
  const mobile=matchMedia('(max-width:760px), (max-aspect-ratio:27/25) and (max-width:1200px), (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse)');
- const q=s=>document.querySelector(s),opening=q('#project'),trailer=q('#trailer'),meta=q('.identity'),intercom=q('#intercom'),nav=q('nav'),intro=q('.intro');
- const setOrder=()=>{
-   if(mobile.matches){
-     trailer.before(opening);intro.prepend(meta);intro.append(intercom);nav.prepend(q('nav [href="#project"]'));
-   }else{
-     trailer.after(opening);intro.prepend(meta);intro.prepend(intercom);nav.prepend(q('#nav-trailer'));
-   }
-   window.dispatchEvent(new Event('foliochange'));
- };
- if(mobile.matches)setOrder();
- mobile.addEventListener('change',setOrder);
- // Switch the navigation back to paper once the landscape leaves the viewport.
- if('IntersectionObserver' in window){
-   const art=q('.key-art');
-   new IntersectionObserver(([entry])=>{
-     document.documentElement.classList.toggle('past-art',!entry.isIntersecting);
-   }).observe(art);
+ // Some iOS web views still rubber-band despite overscroll-behavior.
+ // Listen only for a gesture that starts at the top. Leave scrolling, horizontal swipes and zoom native.
+ function endPull(){
+   document.removeEventListener('touchmove',limitPull);
+   document.removeEventListener('touchend',endPull);
+   document.removeEventListener('touchcancel',endPull);
  }
+ let startX,startY;
+ function limitPull(event){
+   if(event.touches.length!==1||scrollY>0||!mobile.matches){endPull();return}
+   const dx=event.touches[0].clientX-startX,dy=event.touches[0].clientY-startY;
+   if(dy<0||Math.abs(dx)>dy){endPull();return}
+   if(dy>0&&event.cancelable)event.preventDefault();
+ }
+ document.addEventListener('touchstart',event=>{
+   endPull();
+   if(!mobile.matches||scrollY>0||event.touches.length!==1||window.visualViewport?.scale>1)return;
+   startX=event.touches[0].clientX;startY=event.touches[0].clientY;
+   document.addEventListener('touchmove',limitPull,{passive:false});
+   document.addEventListener('touchend',endPull,{passive:true});
+   document.addEventListener('touchcancel',endPull,{passive:true});
+ },{passive:true});
 })();
 
     </script>
@@ -209,21 +211,21 @@
     <section id="development" class="chapter" aria-labelledby="process-title">
       <h2 id="process-title">Development</h2>
       <figure class="stills playthrough">
-        <img class="wide" loading="lazy" decoding="async" src="play-gesture-lite.webp" srcset="play-gesture-lite.webp 880w, play-gesture-1248.webp 1248w, play-gesture.webp 1920w" sizes="auto, 87vw" width="1920" height="1080" alt="A participant wearing a headset reaches for a glowing letter.">
+        <img class="wide" loading="lazy" decoding="async" src="reach-880.webp" srcset="reach-880.webp 880w, reach-1248.webp 1248w, reach-1920.webp 1920w" sizes="auto, min(89vw,836px)" width="1920" height="1080" alt="A participant wearing a headset reaches for a glowing letter.">
       </figure>
       <article><h3>Prototype playtest</h3><div class="copy">
           <p>We built your room from a 3D scan of a studio flat. In the prototype, MR passthrough turns the exhibition space into the room next door, where a live performer sits among piles of virtual rubbish.</p>
           <p>We tested the visitor’s route, hand tracking and spatial audio in Wwise. The closer you move to an object, the louder its sound becomes. We also built and tested a system that composites a rear webcam view of the visitor and performer into the virtual room in real time.</p>
         </div>
         <figure class="stills process-pair">
-        <img loading="lazy" decoding="async" src="test-monitor-lite.webp" srcset="test-monitor-lite.webp 640w, test-monitor.webp 1520w" sizes="auto, 44vw" width="1520" height="855" alt="A team member sits between a monitor and the projection during a test.">
-        <img loading="lazy" decoding="async" src="play-room-lite.webp" srcset="play-room-lite.webp 640w, play-room.webp 1920w" sizes="auto, 44vw" width="1920" height="1080" alt="A participant looks down as bags and cartons fill the projection behind them.">
+        <img loading="lazy" decoding="async" src="test-monitor-lite.webp" srcset="test-monitor-lite.webp 640w, test-monitor.webp 1520w" sizes="auto, min(44vw,416px)" width="1520" height="855" alt="A team member sits between a monitor and the projection during a test.">
+        <img loading="lazy" decoding="async" src="room-study-640.webp" srcset="room-study-640.webp 640w, room-study-1120.webp 1120w, room-study-1920.webp 1920w" sizes="auto, min(44vw,416px)" width="1920" height="1080" alt="A participant looks down as bags and cartons fill the projection behind them.">
         </figure>
       </article>
       <article><h3>The room next door in 360°</h3><div class="copy">
           <p>For the finished work, we’ll film a young person in their own room in 360° with their consent. This documentary footage will become the room next door. We’ll test how to combine it with live video of the visitor.</p>
         </div></article>
-      <article><h3>Proposed installation</h3><p class="copy">A 4 × 4 m space for one visitor at a time, about 15 minutes each. You start standing, open the door to flat 204 and sit on the mattress. We ask for separate permission to save footage from the rear webcam or to film you for publicity.</p></article>
+      <article><h3>Proposed installation</h3><p class="copy">The installation will use a standalone headset in a 4 × 4 m space. Each visit lasts about 15 minutes. You enter alone, open the door to flat 204 and sit on the mattress. We ask for separate permission to save footage from the rear webcam or to film you for publicity.</p></article>
     </section>
     <section id="credits" class="chapter" aria-labelledby="credits-title">
       <div class="team">
@@ -241,18 +243,23 @@
       </dl>
       <article class="prior" id="previous-work">
         <img decoding="async" src="kimchi-s-witch-lite.webp" width="1191" height="1684" alt="Kimchi S Witch poster" loading="lazy">
-        <div><h3>Mijeong Jeon’s previous work</h3><p class="copy">Mijeong Jeon co-wrote the location-based VR performance Kimchi S Witch and created its 3D graphics and animation. The work was invited to Ars Electronica 2026 in Linz and SIGGRAPH Asia 2026. Jeon served as on-site technical director in Linz and on-site director at SIGGRAPH Asia.</p></div>
+        <div><h3>Mijeong Jeon’s previous work</h3><p class="copy">Mijeong Jeon co-wrote the location-based VR performance Kimchi S Witch and created its 3D graphics and animation. The work was invited to Ars Electronica 2026 in Linz and SIGGRAPH Asia 2026.</p></div>
       </article>
       <article class="invitation"><h3>Who we’d like to meet</h3><div class="copy">
           <p>We want to test the full 15-minute experience in an exhibition space, from the first letter you pick up to the moment you sit beside a stranger.</p>
           <p>We’re looking for a festival or venue to host a pilot, production funding and a distributor to help us tour internationally after the premiere.</p>
         </div></article>
+      <button class="mountain" type="button" aria-label="Watch the barricade fall apart and come back together" data-motion="still" disabled>
+        <img loading="lazy" decoding="async" src="barricade-end.webp" width="1440" height="872" alt="My Barricade in coral and pink balloons on a mountain of white objects">
+        <canvas aria-hidden="true" width="1" height="1"></canvas>
+      </button>
+    </section>
+    <footer id="end"><span>© BARIBARI</span>
       <div class="signoff" aria-hidden="true" style="--couple:url(data:image/png;base64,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)">
         <span class="couple"></span>
         <svg class="b-logo-orbit" viewBox="0 0 80 80" aria-hidden="true"><defs><path id="b-logo-circle" d="M40 8a32 32 0 1 1 0 64a32 32 0 1 1 0-64"/></defs><text><textPath href="#b-logo-circle" textLength="201" lengthAdjust="spacing">MY BARRICADE · STAY A WHILE · </textPath></text></svg>
       </div>
-    </section>
-    <footer id="end"><span>© BARIBARI</span><a class="line" href="#top">Back to top</a></footer>
+      <a class="line" href="#top">Back to top</a></footer>
   </main>
 </body>
 </html>

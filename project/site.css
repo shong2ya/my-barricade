@@ -560,110 +560,75 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
  #trailer .movie .cover .play{width:clamp(50px,14vw,66px);height:auto;aspect-ratio:1}
 }
 
-/* Full-frame original artwork. The gutters follow the light of each edge. */
-@media screen {
- :root{
-  --art-width:min(70.718232vh,53.5vw);
-  --art-width:min(70.718232dvh,53.5vw);
-  --left-gap:max(0px,(var(--edge) - var(--art-width) - min(8vw,140px)) * .55);
-  --edge:max(calc(var(--start) + max(0px,(48vw - 770px)/3)),calc(var(--art-width) + 1.65vw));
-  --span:min(770px,48vw,calc(95vw - var(--edge)));
-  --edge-light:radial-gradient(ellipse 100% 166% at 0 84%,#000 51%,#000f 58%,#000e 66%,#000b 75%,#0006 86%,#0002 93%,transparent 99.8%);
+/* Read the work in one column, from the lettering down to the miniature. */
+@media screen{
+ :root{--span:min(86vw,836px);--edge:calc((100% - var(--span))/2);--head:clamp(62px,8svh,78px)}
+ header,main{width:var(--span);margin-inline:auto}
+ header{top:0;position:sticky;padding:0;isolation:isolate;background:var(--bg);font-size:clamp(15px,1.19vw,17px)}
+ body{padding-top:0}
+ .film #project{display:block;position:relative;margin:0;scroll-margin-top:0}
+ .key-art{display:block;width:100%;margin:0 auto;padding-top:clamp(27px,4.2svh,55px)}
+ .key-art img{display:block;width:100%;height:auto}
+ .film .opening{min-height:0;display:block;margin:0;padding:clamp(35px,5.2svh,62px) 0 clamp(32px,4.8svh,57px)}
+ #project .voice{display:block;text-align:center;margin:0 auto;padding:0;min-height:0;width:100%}
+ #project .voice blockquote{margin:auto;max-width:none;font-size:clamp(27px,min(3.21vw,4.85svh),42px);line-height:1.13;font-weight:470;letter-spacing:-.036em;text-wrap:balance}
+ #question::before,#question::after{content:none}
+ #question span{display:block}
+ #question span:first-child::before{content:'“';margin-left:-.39em}
+ #question span:last-child::after{content:'”';margin-right:-.39em}
+ #project .voice figcaption{justify-content:center;margin:1.05em 0 0;color:var(--sub);font-size:clamp(.94rem,1.2vw,1.07rem);font-weight:450;letter-spacing:-.015em}
+ #project .voice figcaption::before{display:none}
+ .film #trailer{max-width:none;margin:0 0 clamp(33px,3.8vw,52px)}
+ .film .intro h1{font-size:clamp(36px,3.6vw,48px)}
+ .intro .facts{font-size:clamp(.96rem,1.26vw,1.125rem)}
+ .intro .facts span:first-child{flex-basis:100%;color:var(--ink);font-weight:470;font-size:1.075em;line-height:1.36;letter-spacing:-.018em;text-wrap:balance;margin-bottom:.35em}
+ .intro .facts span:nth-child(2)::before{content:none}
+ .intro #description{margin-top:clamp(26px,2.1vw,36px)}
+ #intercom{margin:clamp(32px,3vw,52px) 0 0}
+ .mountain{
+  position:relative;display:block;width:min(78%,618px);aspect-ratio:256/155;
+  margin:clamp(32px,4vw,62px) auto clamp(28px,3vw,44px);
+  background:none;border:0;padding:0;color:inherit;opacity:1;cursor:pointer;line-height:0;
+  touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;
  }
- .key-art{
-  position:fixed;inset:0 auto 0 0;margin-block:auto;width:var(--edge);
-  height:calc(var(--art-width) * 1.4140625);display:block;
-  pointer-events:none;z-index:-1;
- }
- .key-art::before,.key-art::after{
-  position:absolute;content:"";inset-block:0;pointer-events:none;
- }
- .key-art::before{
-  left:0;width:calc(var(--left-gap) + var(--art-width) * .075);
-  background:linear-gradient(#e0ddda,#e6e3df 17%,#e8e4e1 40%,#e9e6e3 45%,#f4f2f0 55%,#e5e3e0 66%,#dfdcd9 78%,#d4d1cc);
- }
- .key-art::after{
-  left:calc(var(--left-gap) + var(--art-width) * .08);right:0;
-  background:linear-gradient(#d6d2ce,#dcd9d5 12%,#e1dddb 23%,#e6e3e0 37%,#e3dfdb 50%,#dbd6d2 62%,#d5cfcb 73%,#cfc9c5 82%,#c9c2bd 88%,#c0bbb6 96%,#bdb8b3);
-  --spill:var(--edge-light);
-  -webkit-mask-image:var(--spill);mask-image:var(--spill);
- }
- .key-art img{
-  position:relative;z-index:1;margin-left:var(--left-gap);width:var(--art-width);height:auto;aspect-ratio:128/181;
-  --paper:radial-gradient(ellipse 100% 166% at 0 84%,#000 85.6%,#000f 86.4%,#000e 89%,#000c 91%,#0008 93.25%,#0004 95.6%,#0001 98%,transparent);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 2.8%),var(--paper);
-  mask-image:linear-gradient(90deg,transparent,#000 2.8%),var(--paper);
-  -webkit-mask-composite:source-in;mask-composite:intersect;
- }
-}
-@media screen and (min-aspect-ratio:19/10){
- .key-art::after{left:calc(var(--left-gap) + var(--art-width) * .28)}
-}
-@media screen and (max-aspect-ratio:53/40){
- #project::before{
-  content:"";position:fixed;inset:0 auto 0 0;width:var(--edge);pointer-events:none;z-index:-2;
-  background:linear-gradient(175deg,#e1deda 0%,#e0dcd8 35%,#d8d4cf 70%,#d2cdc8);
-  -webkit-mask-image:var(--edge-light);mask-image:var(--edge-light)
- }
- .key-art{
-  --ends:linear-gradient(transparent,#0002 .65%,#000d 3.25%,#000 4.65%,#000 95.2%,#000d 96%,#0002 99.45%,transparent);
-  -webkit-mask-image:var(--ends);mask-image:var(--ends)
- }
+ .mountain:disabled{opacity:1;cursor:default}
+ .mountain img,.mountain canvas{width:100%;height:100%;display:block;pointer-events:none}
+ .mountain canvas{position:absolute;inset:0;visibility:hidden}
+ .mountain:not([data-motion="still"]) img{visibility:hidden}
+ .mountain:not([data-motion="still"]) canvas{visibility:visible}
+ .mountain:focus-visible{outline:2px solid var(--color);outline-offset:6px}
+ footer .signoff{position:absolute;left:50%;transform:translateX(-50%);margin:0;width:59px}
+ footer{position:relative;min-height:112px}
 }
 @media screen and (max-width:760px),screen and (max-aspect-ratio:27/25) and (max-width:1200px),screen and (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse){
- :root{
-  --edge:5.7vw;--span:calc(100% - 2 * var(--edge));
-  --sky:linear-gradient(90deg,#c9c5bf,#d2cfca 6.25%,#dad8d3 12.5%,#e1deda 18.75%,#e4e2de 25%,#e6e4e1 31.25%,#e7e5e1 37.5%,#e7e5e2 43.75%,#e7e4e1 50%,#e6e3e0 56.25%,#e4e2de 62.5%,#e1dfdb 68.75%,#dddbd7 75%,#d8d5d1 81.25%,#d2cec9 87.5%,#cac7c1 93.75%,#c3bfb8);
-  --floor:linear-gradient(90deg,#dad8d4,#dcdad6 6.25%,#dedbd8 12.5%,#dfdcd9 18.75%,#e0ddda 25%,#e0ddda 31.25%,#dfdcd9 37.5%,#dedbd8 43.75%,#dcd9d6 50%,#dad8d4 56.25%,#d8d5d1 62.5%,#d6d3cf 68.75%,#d4d1cd 75%,#d2cfcb 81.25%,#d1cdc9 87.5%,#cfcbc7 93.75%,#cdc9c4);
- }
- header{isolation:isolate;background:var(--bg)}
- header::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:var(--sky);transition:opacity .32s ease;pointer-events:none;
- }
- html.past-art header::before{opacity:0}
- .film #project{position:relative;display:block;margin:0;isolation:isolate;scroll-margin-top:0}
- #project::before{content:none}
- .key-art{
-  display:block;position:relative;inset:auto;margin:0 calc(-1 * var(--edge));
-  width:auto;height:auto;aspect-ratio:256/155;z-index:0;
-  -webkit-mask:none;mask:none;background:linear-gradient(transparent,#ffffff0a),var(--sky);
- }
- .key-art::before{inset:0;width:auto;background:var(--floor);-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
- .key-art img{
-  display:block;width:100%;height:auto;margin:0;aspect-ratio:256/155;
-  --paper:linear-gradient(transparent,#000 1.9%,#000 97.9%,transparent);
-  -webkit-mask-image:var(--paper);mask-image:var(--paper);-webkit-mask-composite:source-over;mask-composite:add
- }
- .key-art::after{
-  inset:calc(100% - 1px) 0 auto;height:clamp(115px,39vw,290px);background:var(--floor);
-  --spill:linear-gradient(#000 1%,#000f 6%,#000e 17%,#000b 33%,#0006 54%,#0002 76%,transparent);
- }
- .film .opening{position:relative;z-index:1;margin:0;width:100%;padding:clamp(23px,6.6vw,48px) 0 clamp(28px,7vw,54px);align-items:stretch}
- #project .voice{display:block;width:100%;margin:0;padding:0;min-height:0}
- #project .voice blockquote{font-size:clamp(20px,6.62vw,49px);line-height:1.108;letter-spacing:-.036em;font-weight:483;text-wrap:balance;max-width:24em}
+ :root{--edge:5.7vw;--span:calc(100% - 2 * var(--edge));--head:clamp(51px,13.8vw,64px)}
+ html,body{overscroll-behavior-y:none;background:var(--bg)}
+ header{width:100%;margin:0;padding-inline:var(--edge);font-size:clamp(.72rem,3.4vw,1.05rem)}
+ .key-art{padding-top:clamp(24px,7vw,50px)}
+ .film .opening{padding:clamp(30px,8.65vw,55px) 0 clamp(29px,7.8vw,52px)}
+ #project .voice blockquote{font-size:clamp(20px,6.45vw,38px);line-height:1.14;letter-spacing:-.034em;font-weight:480;max-width:23em}
+ #project .voice figcaption{font-size:clamp(.81rem,3.54vw,1.1rem);line-height:1.35;letter-spacing:-.016em;margin-top:1.1em}
+ .film #trailer{margin:0 0 clamp(29px,7vw,46px)}
+ .film .intro h1{font-size:clamp(33px,9vw,54px)}
+ .intro .facts:not(.origin),.intro .facts.origin{font-size:clamp(.83rem,3.63vw,1.06rem)}
+ .intro .facts span:first-child{font-size:1.12em;margin-bottom:7px}
+ .intro #description{margin-top:clamp(24px,6.65vw,34px)}
+ #intercom{margin:clamp(28px,7vw,40px) 0 0}
+ .mountain{width:min(100%,560px);margin:clamp(28px,7vw,42px) auto clamp(26px,6vw,39px)}
+ footer{min-height:98px}
+ footer .signoff{width:48px}
+}
+@media screen and (max-width:700px){
  #question span{display:inline}
- #question span+span{margin:0}
- #project .voice figcaption{font-size:clamp(.81rem,3.54vw,1.14rem);line-height:1.35;letter-spacing:-.016em;font-weight:455;margin-top:1.04em;color:var(--sub)}
 }
-/* Fit the complete wide artwork in the short side of a rotated phone. */
+@media screen and (max-width:360px){
+ header{padding-inline:4.2vw;font-size:3.47vw}
+}
 @media screen and (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse){
- :root{
-  --head:49px;--panorama:min(100%,calc((100svh - var(--head)) * 1.651613));
-  --wide-top:var(--sky) center / var(--panorama) 100% no-repeat,linear-gradient(90deg,#c9c5bf 50%,#c3bfb8 50%);
-  --wide-base:var(--floor) center / var(--panorama) 100% no-repeat,linear-gradient(90deg,#dad8d4 50%,#cdc9c4 50%);
- }
- header::before{background:var(--wide-top)}
- .key-art{aspect-ratio:auto;background:var(--wide-top)}
- .key-art::before,.key-art::after{background:var(--wide-base)}
- .key-art img{
-  margin:auto;width:var(--panorama);
-  --sides:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);
-  -webkit-mask-image:var(--paper),var(--sides);mask-image:var(--paper),var(--sides);
-  -webkit-mask-composite:source-in;mask-composite:intersect;
- }
- #project .voice blockquote{font-size:clamp(23px,4.1vw,36px)}
- .film .opening{padding-block:29px 35px}
+ :root{--head:49px}
+ .key-art{padding-top:4svh;max-width:149svh}
+ #project .voice blockquote{font-size:clamp(21px,3.7vw,34px)}
+ .film .opening{padding-block:26px 32px}
+ .mountain{width:min(78%,112svh)}
 }
-@media print{.key-art{display:none}}
-
+@media print{.key-art,.mountain{display:none}}
