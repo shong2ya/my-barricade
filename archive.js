@@ -577,7 +577,12 @@ const addObjects=(lo,hi)=>passage.forEach(([start,id,across,z,size,speed,tilt],i
   obj.visible=false;drifting.add(obj);
 });
 await window.mbLoad('project/small-scans.js');
-for(const item of window.MRPreviewScans){catalog.set(item.id,window.makeScanMesh(item,renderer,loader,()=>{needsFrame=true}))}
+for(const item of window.MRPreviewScans){
+  const mesh=window.makeScanMesh(item,renderer,loader,()=>{needsFrame=true});
+  // Both the drifting objects and the final pile reuse this orange dessert bowl.
+  if(item.id===13)mesh.geometry.scale(.6,.6,.6);
+  catalog.set(item.id,mesh);
+}
 addObjects(0,3);stage.dataset.modelCount=String(catalog.size);needsFrame=true;
 if(target===0)await new Promise(resolve=>scroll.addEventListener('scroll',resolve,{once:true,passive:true}));
 await Promise.all(['placement.js','scene-scans.js'].map(window.mbLoad));
