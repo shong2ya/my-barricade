@@ -560,6 +560,14 @@ const rec=records[active],back=!!backNotes[active]&&phase>=.75;
  const bin=new T.Group();scene.add(bin);
  const binShadow=new T.Mesh(new T.PlaneGeometry(7,3),new T.MeshBasicMaterial({map:shadowTex,transparent:true,opacity:.8,depthWrite:false}));binShadow.position.set(0,-2.5,-1.5);scene.add(binShadow);
 const drifting=new T.Group();scene.add(drifting);let scatter=()=>{};
+const pileTilt=.28,halfFov=Math.PI/10;
+const bottomNormal=new T.Vector3(0,Math.cos(pileTilt+halfFov),-Math.sin(pileTilt+halfFov));
+// A small mip bias suppresses high-frequency shimmer on the small scans only.
+function filterPileMap(shader){
+  const mapChunk=T.ShaderChunk.map_fragment;
+  const filtered=mapChunk.replace('texture2D( map, vMapUv )','texture2D( map, vMapUv, 0.32 )');
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',filtered);
+}
 async function loadModels(){
 // The original 144 landing positions remain in the archive's coordinate system.
 // Textured objects share one GPU mesh and one material per captured scan.
@@ -611,8 +619,18 @@ for(const [n,pose] of pileData.instances.entries()){
   parts.get(id).push({roll,pitch,yaw,turn,home:new T.Vector3().fromArray(pose.p),rot:new T.Quaternion().fromArray(pose.q).normalize(),size:pose.s*([4,5,13,14,16,17,19].includes(id)?.90:1.04)});
 }
 for(const [id,poses] of parts){
-  const ref=catalog.get(id),batch=new T.InstancedMesh(ref.geometry,ref.material,poses.length);
+  const ref=catalog.get(id),batch=new T.InstancedMesh(ref.geometry,ref.material.clone(),poses.length);
   batch.name=ref.name;batch.userData.poses=poses;batch.castShadow=batch.receiveShadow=!compact;
+  batch.material.onBeforeCompile=filterPileMap;
+  batch.material.roughness=Math.max(.76,batch.material.roughness);
+  // Sort just the draw order. A sphere fully below the viewing plane cannot
+  // contribute a pixel while the group is entering as a rigid body.
+  const sphere=ref.geometry.boundingSphere;
+  for(const pose of poses){
+    const center=sphere.center.clone().multiplyScalar(pose.size).applyQuaternion(pose.rot).add(pose.home);
+    pose.top=center.dot(bottomNormal)+sphere.radius*pose.size;
+  }
+  poses.sort((a,b)=>b.top-a.top);
   if(compact){
     // Keep baked colour and relief but soften small moving highlights.
     batch.material.roughness=Math.max(.87,batch.material.roughness);
@@ -647,7 +665,7 @@ scatter();
 
 // Record position, scan ID, side, depth, width in scene units, speed and roll.
 addObjects(3,passage.length);
-bin.rotation.x=.28;bin.position.y=-12;
+bin.rotation.x=pileTilt;bin.position.y=-12;
 
  stage.dataset.modelCount=String(catalog.size);stage.dataset.pileObjectCount=String(pileData.instances.length);
  needsFrame=true;
@@ -669,6 +687,23 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
  }
  window.barricadeResize=resize;new ResizeObserver(resize).observe(scroll);resize();onScroll();
  let lastFrame=performance.now(),startTime=lastFrame;
+ let pileAim=0,pilePhase=0,pileReady=false,pileRest=null;
+ // Filter only the final approach. A reversal smaller than two CSS pixels
+ // should not shake all 144 scans, but a deliberate scroll back still works.
+ function placePile(dt){
+   const raw=clamp((current-(N-.12))/.25);
+   if(reduced||current<N-.4){pileAim=pilePhase=raw;pileRest=null;return}
+   const slack=Math.min(.015,1/(step*readingLength*.25));
+   // Once stopped, ignore the first tiny nudge in either direction as well.
+   if(pileRest!==null&&Math.abs(raw-pileRest)<=slack&&raw>0&&raw<1)return;
+   pileRest=null;
+   pileAim=raw===0||raw===1?raw:clamp(pileAim,raw-slack,raw+slack);
+   const gap=pileAim-pilePhase;
+   pilePhase+=clamp(gap*(1-Math.exp(-dt*26)),-3.6*dt,3.6*dt);
+   const epsilon=(pileAim===0||pileAim===1) ? .005 : .00005;
+   if(Math.abs(pileAim-pilePhase)<epsilon)pilePhase=pileAim;
+   if(pilePhase===pileAim&&Math.abs(current-target)<.00001)pileRest=raw;
+ }
 
  function returnToStart(now){
    // Cancel any remaining momentum while the scroller is still locked.
@@ -682,6 +717,7 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
    root.dataset.cycles=String(++finaleCycles);
    startTime=lastScrollTime=now;
    velocity=lastTop=target=current=0;
+   pileAim=pilePhase=0;pileRest=null;
    scatter();
    $('#b-next').disabled=false;
    onScroll();
@@ -690,15 +726,17 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
 
  function frame(now){
   requestAnimationFrame(frame);if(!rendererReady||!visible||document.hidden)return;
-  const settled=!needsFrame&&!finale&&arrival===1&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001;
+  const settled=!needsFrame&&!finale&&arrival===1&&pilePhase===pileAim&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001;
   if(settled&&target<=.15&&now-lastFrame<39)return;
   const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
   // Stop redrawing a motionless page, but wake for image loads, resizes and input.
-  if(settled&&target>0.15&&target<N+.13)return;
+  if(settled&&target>0.15&&target<N+.14)return;
+  const holding=finale&&finaleTime<.25&&!needsFrame;
   needsFrame=false;
 
   current=reduced?target:current+(target-current)*(1-Math.exp(-dt*16));velocity*=Math.exp(-dt*6);
-  if(!finale&&target>=N+.14&&current>=N+.135){
+  if(!finale)placePile(dt);
+  if(!finale&&target>=N+.14&&current>=N+.135&&pilePhase===1){
     finale=true;finaleTime=0;endDrag();
     scroll.style.overflowY='hidden';
     $('#b-next').textContent='Skip motion ↗';root.dataset.finale='rising';
@@ -706,6 +744,7 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
   }
   if(finale){
     finaleTime+=dt*(reduced?5:1);
+    if(holding&&finaleTime<.25)return;
     if(finaleTime>4.65)returnToStart(now);
   }else if(arrival<1){
     // User input speeds up the same entrance instead of snapping the paper into place.
@@ -794,14 +833,30 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
      d.tilt+local*d.side*reverse*(near?.34:.24)+.84*d.side*Math.sin(variation*1.37)
    );
   });
-  paperShadow.visible=false;shadowWall.visible=!compact&&!sceneEnd;
-  bin.visible=current>(N-.12)||finale;binShadow.visible=bin.visible;
-  const reveal=finale?1:ease((current-(N-.12))/.27);bin.position.y=-camera.position.z*Math.tan(Math.PI/10)+.38-(1-reveal)*4.2;binShadow.material.opacity=reveal*.6;stage.dataset.pileVisible=String(reveal>.001);
+  if(!pileReady&&bin.children.length&&target>N-3){
+    pileReady=true;
+    renderer.compileAsync?.(bin,camera,scene).catch(()=>{});
+  }
+  const reveal=ease(pilePhase);
+  paperShadow.visible=false;shadowWall.visible=!compact&&!sceneEnd&&reveal<1;
+  shadowWall.material.opacity=.10*(1-reveal);
+  bin.visible=reveal>0;binShadow.visible=bin.visible;
+  bin.position.y=-camera.position.z*Math.tan(halfFov)+.38-(1-reveal)*4.2;
+  binShadow.material.opacity=reveal*.6;stage.dataset.pileVisible=String(reveal>.001);
+  if(bin.visible){
+    const limit=((1-reveal)*4.2-.38)*Math.cos(halfFov)/bin.scale.y;
+    for(const batch of bin.children){
+      const poses=batch.userData.poses;
+      let count=poses.length;
+      if(compact&&reveal<1)while(count>0&&poses[count-1].top<limit-.02)count--;
+      batch.count=count;
+    }
+  }
   if(finale){
    const t=finaleTime,rise=ease((t-.25)/2.8),lift=rise*1.5;
    root.dataset.finale=t<3.1?'rising':t<3.65?'floating':'departing';
    $('#b-end-note').style.display='none';
-   scatter(t,rise,lift);
+   if(rise>0)scatter(t,rise,lift);
    binShadow.material.opacity=.6*(1-rise*.8);
   }
 
