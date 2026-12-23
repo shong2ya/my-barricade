@@ -48,6 +48,8 @@ marks.append(g);barrierSlots.push({g,d:(i+.5)*segment});
  let active=0,progress=0,opened=false,atEnd=false,rendererReady=false;
  const feed=$('#b-feed'),scroll=$('#b-right-scroll'),stage=$('#b-stage');
  scroll.style.overflowAnchor='none';
+ scroll.style.scrollbarGutter='stable';
+ scroll.style.overscrollBehaviorY='none';
  // Keep the text edges aligned with the two headers, including on systems with non-overlay scrollbars.
  const gutterObserver=new ResizeObserver(entries=>{
    for(const {target} of entries){
@@ -350,8 +352,19 @@ root.addEventListener('click',e=>{
  scroll.addEventListener('pointerup',endDrag);scroll.addEventListener('pointercancel',endDrag);scroll.addEventListener('lostpointercapture',endDrag);window.addEventListener('blur',endDrag);
  let lastTop=0,velocity=0,lastScrollTime=performance.now(),target=0,current=0;
 
- let lastStatus='',lastButtons='';
+ const cover=$('#b-cover'),hint=$('#b-hint');
+ let lastStatus='',lastButtons='',arrival=1;
+ // Use the last rendered progress even if a native scroll event arrives after reset.
+ function paintCover(){
+   const offset=clamp(target/.21);
+   const opacity=finale?0:ease((arrival-.08)/.92);
+   cover.style.opacity=String((1-offset)*opacity);
+   cover.style.transform='translateY('+(-65*offset)+'px)';
+   cover.style.visibility=offset===1?'hidden':'visible';
+   hint.style.opacity=target<.15?String(opacity):'0';
+ }
  function onScroll(){
+  if(finale)return;
   const now=performance.now();velocity=clamp((scroll.scrollTop-lastTop)/Math.max(12,now-lastScrollTime),-5,5);lastTop=scroll.scrollTop;lastScrollTime=now;
   // Ignore rubber-band overscroll at the two ends of the iOS scroll view.
   target=clamp(logicalProgress(clamp(scroll.scrollTop,0,Math.max(0,scroll.scrollHeight-scroll.clientHeight))/(step*readingLength)),0,endPosition);progress=target;
@@ -371,11 +384,7 @@ const rec=records[active],back=!!backNotes[active]&&phase>=.75;
   $('.b-guide').hidden=!opened||atEnd;
   $('#b-paper-canvas').setAttribute('aria-label',back?backNotes[active].join(' '):rec.alt);
   }
-  $('#b-hint').style.opacity=target<.15?'1':'0';
-  const coverProgress=clamp(target/.21);
-  $('#b-cover').style.opacity=String(1-coverProgress);
-  $('#b-cover').style.transform='translateY('+(-65*coverProgress)+'px)';
-  $('#b-cover').style.visibility=coverProgress===1?'hidden':'visible';
+  paintCover();
   if(status!==lastButtons){lastButtons=status;
   $('#b-open-post').classList.toggle('b-visible',opened&&!atEnd);
   $('#b-open-post').textContent=rec.reply>=0?'↖ View reply':'↖ View thread';
@@ -659,23 +668,54 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
   const binScale=Math.min(1,2*camera.position.z*Math.tan(Math.PI/10)*camera.aspect/5.6);bin.scale.setScalar(binScale);
  }
  window.barricadeResize=resize;new ResizeObserver(resize).observe(scroll);resize();onScroll();
- let lastFrame=performance.now(),startTime=lastFrame,loopOffset=0,loopIntroAt=-10000;
+ let lastFrame=performance.now(),startTime=lastFrame;
+
+ function returnToStart(now){
+   // Cancel any remaining momentum while the scroller is still locked.
+   arrival=reduced?1:0;
+   hint.style.transition='none';
+   endDrag();
+   scroll.scrollTo({top:0,behavior:'instant'});
+   scroll.style.overflowY='';
+   finale=false;
+   root.dataset.finale='idle';
+   root.dataset.cycles=String(++finaleCycles);
+   startTime=lastScrollTime=now;
+   velocity=lastTop=target=current=0;
+   scatter();
+   $('#b-next').disabled=false;
+   onScroll();
+   if(reduced)hint.style.transition='';
+ }
 
  function frame(now){
   requestAnimationFrame(frame);if(!rendererReady||!visible||document.hidden)return;
-  if(!needsFrame&&!finale&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001&&target<=.15&&now-lastFrame<39)return;
+  const settled=!needsFrame&&!finale&&arrival===1&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001;
+  if(settled&&target<=.15&&now-lastFrame<39)return;
   const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
   // Stop redrawing a motionless page, but wake for image loads, resizes and input.
-  if(!needsFrame&&!finale&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001&&target>0.15&&target<N+.13&&now-loopIntroAt>2000)return;
+  if(settled&&target>0.15&&target<N+.13)return;
   needsFrame=false;
 
   current=reduced?target:current+(target-current)*(1-Math.exp(-dt*16));velocity*=Math.exp(-dt*6);
-  if(!finale&&target>=N+.14&&current>=N+.135){finale=true;finaleTime=0;scroll.style.overflowY='hidden';$('#b-next').textContent='Skip motion ↗';root.dataset.finale='rising';}
-  if(finale)finaleTime+=dt*(reduced?5:1);
+  if(!finale&&target>=N+.14&&current>=N+.135){
+    finale=true;finaleTime=0;endDrag();
+    scroll.style.overflowY='hidden';
+    $('#b-next').textContent='Skip motion ↗';root.dataset.finale='rising';
+    paintCover();
+  }
+  if(finale){
+    finaleTime+=dt*(reduced?5:1);
+    if(finaleTime>4.65)returnToStart(now);
+  }else if(arrival<1){
+    // User input speeds up the same entrance instead of snapping the paper into place.
+    arrival=Math.min(1,arrival+dt*(1+5*ease(target/.18))/1.3);
+    paintCover();
+    if(arrival===1)hint.style.transition='';
+  }
   const sceneEnd=current>=N+.18||finale;
   syncSheets(sceneEnd?0:Math.min(N-1,Math.floor(current)));
-  const loopArrival=target>.12?1:ease((now-loopIntroAt)/1600);
-  if(now-loopIntroAt<1900&&!finale){const reveal=ease((now-loopIntroAt-350)/1250);const coverProgress=Math.min(1,Math.max(0,target/.21));$('#b-cover').style.opacity=String((1-coverProgress)*reveal);$('#b-hint').style.opacity=target<.15?String(reveal):'0';}
+  const loopArrival=ease(arrival);
   stage.dataset.loopArrival=loopArrival.toFixed(3);
   for(let i=0;i<N;i++){
    const local=current-i,p=papers[i];p.visible=local>-.3&&local<1.23&&!sceneEnd;
@@ -763,11 +803,6 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
    $('#b-end-note').style.display='none';
    scatter(t,rise,lift);
    binShadow.material.opacity=.6*(1-rise*.8);
-   if(t>4.65){
-    finale=false;finaleCycles++;root.dataset.finale='idle';root.dataset.cycles=String(finaleCycles);
-    scatter();
-    bin.visible=false;binShadow.visible=false;loopIntroAt=now;scroll.style.overflowY='scroll';scroll.scrollTop=0;target=0;current=0;lastTop=0;velocity=0;$('#b-next').disabled=false;onScroll();$('#b-cover').style.opacity='0';$('#b-hint').style.opacity='0';
-   }
   }
 
   renderer.render(scene,camera);
@@ -789,6 +824,7 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
    Promise.all(['three.min.js','paper-fold.js','scan-mesh.js'].map(window.mbLoad)).then(init3D).catch(usePhotoArchive);
  }
  function usePhotoArchive(){
+   finale=false;arrival=1;scroll.style.overflowY='';hint.style.transition='';
    rendererReady=false;
    root.dataset.ready='fallback';
    $('#b-fallback').style.display='flex';
