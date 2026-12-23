@@ -293,7 +293,7 @@ nav a[aria-current]::after{background:var(--color);height:2px}
 #experience .closing{margin-top:clamp(30px,3.8vw,52px);padding-top:clamp(24px,2.4vw,36px);border-top:1px solid var(--line);align-items:end}
 #experience .closing img{max-width:none}
 .scene-book{margin-top:clamp(25px,3vw,40px)}
-.still-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.5vw,9px);margin-bottom:12px}
+.still-strip{display:grid;grid-template-columns:repeat(var(--scene-count,8),minmax(0,1fr));gap:clamp(4px,.5vw,9px);margin-bottom:12px}
 .still-strip button{display:block;position:relative;min-width:0;min-height:40px;padding-bottom:5px}
 .still-strip button::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:transparent}
 .still-strip button[aria-pressed=true]::after{background:var(--coral)}
@@ -688,4 +688,31 @@ h3,.scene-viewer h3,#director .pull,#director #note>p:first-child,#experience .a
  #credits .prior h3 span{display:block}
  #credits .prior .copy{grid-column:1/-1;text-wrap:balance}
  #credits .prior .copy span{display:inline-block;max-width:100%}
+}
+
+/* Preserve both camera frames. Their natural aspect ratios give the pair one baseline. */
+@media screen {
+  #director .room-post.room-pair {
+    display:grid;
+    grid-template-columns:minmax(0,1.77777778fr) minmax(0,.60693359fr);
+    gap:clamp(5px,.75vw,11px);
+    aspect-ratio:auto;
+    align-items:start;
+  }
+  #director .room-pair img {display:block;width:100%;height:auto}
+  #experience .still-strip button {display:flex;align-items:flex-end}
+  #experience .still-strip img {display:block;width:100%;height:auto}
+  #experience .frame {object-fit:contain}
+  #development .process-pair .wide {grid-column:1/-1}
+}
+
+/* Keep the title and the printed START legible at every trailer width. */
+@media screen {
+  #trailer .movie .cover .play {
+    top:73%; left:50%; margin:0; translate:-50% -50%;
+    width:min(11%,72px); height:auto; aspect-ratio:1;
+    font-size:clamp(17px,3.4vw,28px);
+    background:rgba(18,17,16,.42);
+    backdrop-filter:none;
+  }
 }

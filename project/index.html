@@ -10,11 +10,11 @@
   <meta name="description" content="An interactive XR installation for one visitor by Mijeong Jeon. Spend a day as a young gas safety inspector in South Korea.">
   <link rel="icon" href="mark-lite.webp">
   <link rel="preload" as="font" href="inter-latin.woff2" crossorigin type="font/woff2">
-  <link rel="stylesheet" href="site.css?v=36">
+  <link rel="stylesheet" href="site.css?v=38">
   <link rel="stylesheet" href="archive-preview-35.css">
-  <link rel="preload" as="image" href="room-light.webp" imagesrcset="room-light-lite.webp 960w, room-light.webp 1920w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" fetchpriority="high">
+  <link rel="preload" as="image" href="trailer-start.webp" imagesrcset="trailer-start-960.webp 960w, trailer-start.webp 2048w" imagesizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" fetchpriority="high">
   <script defer fetchpriority="low" src="floor-36.js"></script>
-  <script src="site-35.js" defer></script>
+  <script src="site-38.js" defer></script>
   <script src="archive-preview-35.js" fetchpriority="low" defer></script>
 </head>
 <body id="top">
@@ -45,7 +45,7 @@
 
     <section id="trailer" class="chapter" aria-labelledby="nav-trailer">
       <div class="movie">
-        <img class="trailer-still" fetchpriority="high" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
+        <img class="trailer-still" fetchpriority="high" src="trailer-start.webp" srcset="trailer-start-960.webp 960w, trailer-start.webp 2048w" sizes="(max-width:540px) 100vw, (max-width:760px) 88vw, (max-aspect-ratio:27/25) and (max-width:1200px) 88vw, (max-width:980px) and (max-height:540px) and (orientation:landscape) and (pointer:coarse) 88vw, min(86vw,836px)" width="2048" height="1152" alt="The title My Barricade glows above a bag marked START.">
         <a class="cover" id="play" aria-label="Watch trailer" href="https://www.youtube.com/watch?v=fdXvZC8GcTY" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span></a>
         <div id="player" hidden></div>
       </div>
@@ -63,7 +63,7 @@
           <p>In My Barricade, you spend a day as a young gas safety inspector in South Korea.</p>
         </div>
       <figure id="intercom" class="scene">
-          <img decoding="async" loading="lazy" src="intercom.jpg" srcset="intercom-lite.webp 960w, intercom.jpg 1920w" sizes="auto, 88vw" width="1920" height="1080" alt="The silhouette of a visitor fills the intercom screen in flat 204.">
+          <img decoding="async" loading="lazy" src="still-intercom.webp" srcset="still-intercom-960.webp 960w, still-intercom.webp 2048w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="2048" height="1152" alt="The silhouette of a visitor fills the intercom screen in flat 204.">
         </figure>
     </div>
     <script>
@@ -101,7 +101,10 @@
           <p>My Barricade began in my own room. Sometimes just getting through the day leaves me with no energy to look after myself.</p>
           <p>In South Korea, many people in their twenties and thirties who live alone struggle as rubbish piles up at home. It’s a widespread problem that often goes unseen. This isn’t unique to South Korea. Many people my age in other countries face the same problem.</p>
           <p>There’s a kind of listlessness we share as a generation. For some of us, past trauma adds to that feeling, to varying degrees.</p>
-          <img decoding="async" class="room-post" src="room-post-lite.webp" width="1920" height="1080" alt="A view of the room from the mattress." loading="lazy">
+          <figure class="room-post room-pair">
+            <img decoding="async" loading="lazy" src="still-studio.webp" srcset="still-studio-704.webp 704w, still-studio-1280.webp 1280w, still-studio.webp 1920w" sizes="auto, min(66vw,620px)" width="1920" height="1080" alt="Bags and cartons form a wall across the studio flat.">
+            <img decoding="async" loading="lazy" src="still-detail.webp" srcset="still-detail-352.webp 352w, still-detail-640.webp 640w, still-detail.webp 1243w" sizes="auto, min(23vw,212px)" width="1243" height="2048" alt="A pink bag catches the light above discarded bottles and takeaway containers.">
+          </figure>
           <p>To me, the rubbish piled up in my room is a barricade, both an obstacle and a shield.</p>
           <p>On an online forum, I saw a photo of a room full of rubbish. Someone had commented that their room looked just like it.</p>
         </div>
@@ -116,37 +119,50 @@
       <figure class="aside-voice">
         <div><blockquote>This young person struggles to clear away the rubbish that’s piled up in their room. I wanted their story to begin with them picking it up, one piece at a time.</blockquote>
         <figcaption>Mijeong Jeon, director’s note</figcaption></div>
-        <img decoding="async" src="letter-lite.webp" width="1920" height="1080" alt="A hand picks a glowing letter out of the rubbish." loading="lazy">
+        <img decoding="async" loading="lazy" src="still-pick-up.webp" srcset="still-pick-up-480.webp 480w, still-pick-up-800.webp 800w, still-pick-up.webp 2048w" sizes="auto, (max-width:760px) 94px, min(33vw,312px)" width="2048" height="1152" alt="A hand holds a glowing A over a transparent bag of letters.">
       </figure>
       <div class="scene-book">
         <div class="still-strip" role="group" aria-labelledby="exp-title"></div>
         <div class="scene-viewer">
-          <article id="scene-204">
-            <img decoding="async" class="frame" src="corridor.webp" alt="A security camera looks down on the doors along the corridor." width="1920" height="1080" loading="lazy">
-            <h3>Outside flat 204</h3>
+          <article id="scene-letters">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-letters-thumb.webp" src="still-letters.webp" srcset="still-letters-960.webp 960w, still-letters-1280.webp 1280w, still-letters.webp 2048w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="2048" height="1152" alt="Glowing letters rise from the bag and begin to spell My Barricade.">
+            <h3>One letter at a time</h3>
+            <div class="copy">
+              <p>You pick glowing letters out of the rubbish and drop them into a bag. They rise out of the bag to spell My Barricade.</p>
+            </div>
+          </article>
+          <article hidden id="scene-corridor">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-corridor-thumb.webp" src="corridor.webp" srcset="still-corridor-960.webp 960w, corridor.webp 1920w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="1920" height="1080" alt="A security camera looks down on the doors along the corridor.">
+            <h3>In the corridor</h3>
             <div class="copy" id="experienceText">
-          <p>You pick glowing letters out of the rubbish and drop them into a bag. They rise out of the bag to spell My Barricade.</p>
-          <p>Three CCTV feeds show the same corridor from different angles. You use your birthday to set a four-digit door code. Now you’re in that corridor, outside flat 204. You enter the same four digits. The lock clicks. You turn a real doorknob. You’re home.</p>
-        </div>
+              <p>Three CCTV feeds show the same corridor from different angles. You use your birthday to set a four-digit door code.</p>
+            </div>
+          </article>
+          <article hidden id="scene-204">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-door-204-thumb.webp" src="still-door-204.webp" srcset="still-door-204-960.webp 960w, still-door-204.webp 2048w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="2048" height="1152" alt="Gas inspection notices cover the door to flat 204.">
+            <h3>Outside flat 204</h3>
+            <div class="copy">
+              <p>Gas inspection notices cover the door to flat 204. You enter the same four digits. The lock clicks. You turn a real doorknob. You’re home.</p>
+            </div>
           </article>
           <article hidden id="scene-flat">
-            <img class="frame" loading="lazy" decoding="async" src="flat.webp" width="1280" height="720" alt="Piles of bags and boxes block the way to the mattress.">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-flat-thumb.webp" src="flat.webp" srcset="still-flat-768.webp 768w, flat.webp 1280w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="1280" height="720" alt="Piles of bags and boxes block the way to the mattress.">
             <h3>Behind the barricade</h3>
             <div class="copy">
           <p>An empty cup. A takeaway box. You can trace your life here, one meal at a time. You push things aside and clamber over piles of rubbish. As you brush past each object, you hear a moment from the day it was left there.</p>
           <p>You sit on one corner of the stained mattress. It’s the only space left. The rubbish that blocked your path now hides you. For a moment, you can breathe.</p>
         </div>
           </article>
-          <article hidden id="scene-door">
-            <img class="frame" loading="lazy" decoding="async" src="notices.webp" width="1260" height="708" alt="Several gas inspection notices overlap on the door.">
-            <h3>Now you ring the doorbell</h3>
+          <article hidden id="scene-doorbell">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-swell-thumb.webp" src="still-swell.webp" srcset="still-swell-960.webp 960w, still-swell.webp 2048w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="2048" height="1152" alt="Bags and boxes swell and rise into the air in a pink haze.">
+            <h3>The doorbell rings</h3>
             <div class="copy">
-          <p>The doorbell rings. A silhouette fills the intercom screen. Can they hear you breathe? The bags and boxes swell to several times their size and come crashing down on you. You hold your breath until they leave.</p>
-          <p>Your alarm goes off. Time for work. You put on your gas inspector’s vest and ring a stranger’s doorbell. You hear a rustle inside. The door stays shut. The office calls. They want to know what’s taking so long.</p>
-        </div>
+              <p>A silhouette fills the intercom screen. Can they hear you breathe? The bags and boxes swell to several times their size and come crashing down on you. You hold your breath until they leave.</p>
+              <p>Your alarm goes off. Time for work. You put on your gas inspector’s vest and ring a stranger’s doorbell. You hear a rustle inside. The door stays shut. The office calls. They want to know what’s taking so long.</p>
+            </div>
           </article>
           <article hidden id="scene-camera">
-            <img class="frame" loading="lazy" decoding="async" src="room-camera.webp" width="1280" height="720" alt="A virtual phone frames the bags and boxes piled up in the room.">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-room-camera-thumb.webp" src="room-camera.webp" srcset="still-room-camera-768.webp 768w, room-camera.webp 1280w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="1280" height="720" alt="A virtual phone frames the bags and boxes piled up in the room.">
             <h3>The room you hide from your mother</h3>
             <div class="copy">
           <p>Back home, you get a call from your mother. She offers to leave some food at your door. Afraid she might see inside, you snap at her, tell her not to come and hang up.</p>
@@ -154,7 +170,7 @@
         </div>
           </article>
           <article hidden id="scene-reply" class="answer">
-            <img decoding="async" class="frame" src="room-reply-lite.webp" width="1920" height="1080" alt="The blue-lit room in the reply." loading="lazy">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-reply-thumb.webp" src="still-reply.webp" srcset="still-reply-960.webp 960w, still-reply-1280.webp 1280w, still-reply.webp 2048w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="2048" height="1152" alt="A person sits on a mattress in a blue-lit room, looking at their phone.">
             <h3>“yeah. this is mine”</h3>
             <div class="copy">
           <p>You post a photo of your room on My Barricade, an anonymous forum. Someone replies with a photo of their own room. They write that they pretended to be out when the gas inspector rang their doorbell.</p>
@@ -162,7 +178,7 @@
         </div>
           </article>
           <article hidden id="scene-beside">
-            <img class="frame" loading="lazy" decoding="async" src="room-light-lite.webp" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
+            <img class="frame" decoding="async" loading="lazy" data-thumb="still-room-light-thumb.webp" src="room-light.webp" srcset="room-light-lite.webp 960w, room-light.webp 1920w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="1920" height="1080" alt="Light shines between the bags and boxes as they float into the air.">
             <h3>Our barricade</h3>
             <div class="copy">
           <p>You tap the photo in the reply. One wall of your room opens. You turn and see the room in the photo beside yours. The person who sent it is sitting in one corner.</p>
@@ -221,6 +237,7 @@
         <figure class="stills process-pair">
         <img loading="lazy" decoding="async" src="test-monitor-lite.webp" srcset="test-monitor-lite.webp 640w, test-monitor.webp 1520w" sizes="auto, min(44vw,416px)" width="1520" height="855" alt="A team member sits between a monitor and the projection during a test.">
         <img loading="lazy" decoding="async" src="room-study-640.webp" srcset="room-study-640.webp 640w, room-study-1120.webp 1120w, room-study-1920.webp 1920w" sizes="auto, min(44vw,416px)" width="1920" height="1080" alt="A participant looks down as bags and cartons fill the projection behind them.">
+        <img class="wide" decoding="async" loading="lazy" src="still-playtest.webp" srcset="still-playtest-960.webp 960w, still-playtest-1280.webp 1280w, still-playtest.webp 2048w" sizes="(max-width:760px) 89vw, (max-aspect-ratio:27/25) and (max-width:1200px) 89vw, min(86vw,836px)" width="2048" height="1152" alt="A visitor wearing a headset sits on a mattress beside the performer, facing a projection of the room.">
         </figure>
       </article>
       <article><h3>The room next door in 360°</h3><div class="copy">
