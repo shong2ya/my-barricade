@@ -687,22 +687,46 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
  }
  window.barricadeResize=resize;new ResizeObserver(resize).observe(scroll);resize();onScroll();
  let lastFrame=performance.now(),startTime=lastFrame;
- let pileAim=0,pilePhase=0,pileReady=false,pileRest=null;
- // Filter only the final approach. A reversal smaller than two CSS pixels
- // should not shake all 144 scans, but a deliberate scroll back still works.
+ let pilePhase=0,pileReady=false,pileRest=null,pileDirection=0;
+ let landingFrom=1,landingSlope=0;
+ const landingTime=.12;
+ // A new swipe has already passed the browser's touch threshold. If a
+ // finger stays down through a pause, use its unrounded travel instead.
+ let finger=null,restFinger=null,lastWheel=-Infinity;
+ scroll.addEventListener('touchstart',e=>{
+   finger=e.touches[0].clientY;restFinger=null;
+ },{passive:true});
+ scroll.addEventListener('touchmove',e=>{finger=e.touches[0].clientY},{passive:true});
+ const releaseFinger=()=>{finger=restFinger=null};
+ scroll.addEventListener('touchend',releaseFinger,{passive:true});
+ scroll.addEventListener('touchcancel',releaseFinger,{passive:true});
+ scroll.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>=1)lastWheel=performance.now()},{passive:true});
+ // Use the paper's already smoothed position. Test the actual scroll offset,
+ // not its delayed copy, so continuing a gesture never adds another filter.
  function placePile(dt){
-   const raw=clamp((current-(N-.12))/.25);
-   if(reduced||current<N-.4){pileAim=pilePhase=raw;pileRest=null;return}
-   const slack=Math.min(.015,1/(step*readingLength*.25));
-   // Once stopped, ignore the first tiny nudge in either direction as well.
-   if(pileRest!==null&&Math.abs(raw-pileRest)<=slack&&raw>0&&raw<1)return;
-   pileRest=null;
-   pileAim=raw===0||raw===1?raw:clamp(pileAim,raw-slack,raw+slack);
-   const gap=pileAim-pilePhase;
-   pilePhase+=clamp(gap*(1-Math.exp(-dt*26)),-3.6*dt,3.6*dt);
-   const epsilon=(pileAim===0||pileAim===1) ? .005 : .00005;
-   if(Math.abs(pileAim-pilePhase)<epsilon)pilePhase=pileAim;
-   if(pilePhase===pileAim&&Math.abs(current-target)<.00001)pileRest=raw;
+   const start=N-.12,range=endPosition-start,scale=step*readingLength;
+   const raw=clamp((current-start)/range);
+   if(reduced||current<start){pilePhase=raw;pileRest=null;pileDirection=0;return}
+   const delta=raw-pilePhase;
+   if(target>start){
+     if(pileRest!==null){
+       const distance=Math.abs(target-pileRest)*scale;
+       const swiping=finger!==null&&(restFinger===null||Math.abs(finger-restFinger)>=1);
+       const wheeling=Math.abs(lastScrollTime-lastWheel)<80;
+       if(distance<.01||(!swiping&&!wheeling&&distance<1.5))return;
+       pileDirection=0;
+     }else if(delta*pileDirection<0&&Math.abs(target-start-pilePhase*range)*scale<2)return;
+   }
+   if(delta) pileDirection=Math.sign(delta);
+   pilePhase=raw;
+   pileRest=target<N+.14&&Math.abs(current-target)<.00001?target:null;
+   if(pileRest!==null)restFinger=finger;
+   // Match the incoming velocity over the first part of the existing pause.
+   // This finishes the last few pixels without jumping or delaying the lift.
+   if(target>=N+.14&&current>=N+.135){
+     landingFrom=raw;
+     landingSlope=clamp(delta*landingTime/Math.max(dt,.001),0,2*(1-raw));
+   }
  }
 
  function returnToStart(now){
@@ -717,7 +741,7 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
    root.dataset.cycles=String(++finaleCycles);
    startTime=lastScrollTime=now;
    velocity=lastTop=target=current=0;
-   pileAim=pilePhase=0;pileRest=null;
+   pilePhase=pileDirection=0;pileRest=null;
    scatter();
    $('#b-next').disabled=false;
    onScroll();
@@ -726,23 +750,28 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
 
  function frame(now){
   requestAnimationFrame(frame);if(!rendererReady||!visible||document.hidden)return;
-  const settled=!needsFrame&&!finale&&arrival===1&&pilePhase===pileAim&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001;
+  const settled=!needsFrame&&!finale&&arrival===1&&Math.abs(current-target)<.00001&&Math.abs(velocity)<.001;
   if(settled&&target<=.15&&now-lastFrame<39)return;
   const dt=Math.min(.05,(now-lastFrame)/1000);lastFrame=now;
   // Stop redrawing a motionless page, but wake for image loads, resizes and input.
-  if(settled&&target>0.15&&target<N+.14)return;
-  const holding=finale&&finaleTime<.25&&!needsFrame;
+  if(settled&&target>0.15&&(target<N+.14||pileRest!==null))return;
+  const holding=finale&&pilePhase===1&&finaleTime<.25&&!needsFrame;
   needsFrame=false;
 
   current=reduced?target:current+(target-current)*(1-Math.exp(-dt*16));velocity*=Math.exp(-dt*6);
   if(!finale)placePile(dt);
-  if(!finale&&target>=N+.14&&current>=N+.135&&pilePhase===1){
+  if(!finale&&target>=N+.14&&current>=N+.135&&pileRest===null){
+    if(reduced)pilePhase=1;
     finale=true;finaleTime=0;endDrag();
     scroll.style.overflowY='hidden';
     $('#b-next').textContent='Skip motion ↗';root.dataset.finale='rising';
     paintCover();
   }
   if(finale){
+    if(pilePhase<1){
+      const u=clamp(finaleTime/landingTime);
+      pilePhase=landingFrom+(1-landingFrom)*ease(u)+landingSlope*u*(1-u)*(1-u);
+    }
     finaleTime+=dt*(reduced?5:1);
     if(holding&&finaleTime<.25)return;
     if(finaleTime>4.65)returnToStart(now);
