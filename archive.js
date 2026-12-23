@@ -562,10 +562,34 @@ const rec=records[active],back=!!backNotes[active]&&phase>=.75;
 const drifting=new T.Group();scene.add(drifting);let scatter=()=>{};
 const pileTilt=.28,halfFov=Math.PI/10;
 const bottomNormal=new T.Vector3(0,Math.cos(pileTilt+halfFov),-Math.sin(pileTilt+halfFov));
-// A small mip bias suppresses high-frequency shimmer on the small scans only.
+// The paper uses a soft wall shadow. On the pile, a single gap in a VSM
+// kernel can light the entire surface behind it. PCF compares each depth
+// first, so that one sample changes at most 1/17 of the direct shadow.
+function setPileShadows(active){
+  if(compact)return;
+  const type=active?T.PCFShadowMap:T.VSMShadowMap;
+  if(renderer.shadowMap.type===type)return;
+  renderer.shadowMap.type=type;
+  key.shadow.radius=active?5:8;
+  // The wall is the only receiver shared by both stages.
+  shadowWall.material.needsUpdate=true;
+}
 function filterPileMap(shader){
-  const mapChunk=T.ShaderChunk.map_fragment;
-  const filtered=mapChunk.replace('texture2D( map, vMapUv )','texture2D( map, vMapUv, 0.32 )');
+  // On thin, partially covered triangles, interpolate inside the covered
+  // area rather than extrapolating past the texture atlas seam at the centre.
+  if(renderer.capabilities.isWebGL2){
+    for(const stage of ['vertex','fragment']){
+      for(const field of ['uv','normal']){
+        const chunk=field+'_pars_'+stage;
+        const source=T.ShaderChunk[chunk].replace('varying vec2 vMapUv;', 'centroid varying vec2 vMapUv;')
+          .replace('varying vec3 vNormal;', 'centroid varying vec3 vNormal;');
+        shader[stage+'Shader']=shader[stage+'Shader'].replace('#include <'+chunk+'>',source);
+      }
+    }
+  }
+  // Preserve the front texture. Only soften the grazing, foreshortened strips.
+  const filtered=T.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )',
+    'texture2D( map, vMapUv, 0.32 + 0.45 * (1.0 - smoothstep(0.0, 0.38, abs(dot(vNormal, normalize(vViewPosition))))) )');
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',filtered);
 }
 async function loadModels(){
@@ -864,12 +888,17 @@ requestAnimationFrame(()=>loadModels().catch(()=>{stage.dataset.models='unavaila
   });
   if(!pileReady&&bin.children.length&&target>N-3){
     pileReady=true;
-    renderer.compileAsync?.(bin,camera,scene).catch(()=>{});
+    // Three selects the shadow shader synchronously before polling readiness.
+    const previous=renderer.shadowMap.type;
+    if(!compact)renderer.shadowMap.type=T.PCFShadowMap;
+    try{renderer.compileAsync?.(bin,camera,scene).catch(()=>{});}
+    finally{renderer.shadowMap.type=previous;}
   }
   const reveal=ease(pilePhase);
   paperShadow.visible=false;shadowWall.visible=!compact&&!sceneEnd&&reveal<1;
   shadowWall.material.opacity=.10*(1-reveal);
   bin.visible=reveal>0;binShadow.visible=bin.visible;
+  setPileShadows(bin.visible);
   bin.position.y=-camera.position.z*Math.tan(halfFov)+.38-(1-reveal)*4.2;
   binShadow.material.opacity=reveal*.6;stage.dataset.pileVisible=String(reveal>.001);
   if(bin.visible){
